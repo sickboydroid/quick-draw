@@ -1,0 +1,8 @@
+numpy>=2.0,<2.2
+tensorflow==2.19.1
+keras==3.16.0
+matplotlib
+scikit-learn
+opencv-python-headless
+gradio==6.34.0
+jupyter

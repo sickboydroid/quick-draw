@@ -1,0 +1,43 @@
+// A dense neural network only needs matrix multiplication, ReLU and softmax.
+export async function loadModel() {
+  const [metadataResponse, weightsResponse] = await Promise.all([
+    fetch(new URL('model.json', import.meta.url)),
+    fetch(new URL('weights.bin', import.meta.url)),
+  ]);
+  if (!metadataResponse.ok || !weightsResponse.ok) {
+    throw new Error('Unable to fetch model files');
+  }
+  const metadata = await metadataResponse.json();
+  const weights = new Float32Array(await weightsResponse.arrayBuffer());
+  if (weights.length !== metadata.weightCount) {
+    throw new Error('Model weights do not match the metadata');
+  }
+  return { ...metadata, weights };
+}
+
+export function predictDrawing(pixels, model) {
+  if (pixels.length !== model.side * model.side) {
+    throw new Error('Incorrect image size');
+  }
+  let input = Float32Array.from(pixels, pixel => pixel / 255);
+  for (const layer of model.layers) {
+    // Keras stores Dense kernels as [input, output], in row-major order.
+    const output = model.weights.slice(layer.biasOffset, layer.biasOffset + layer.units);
+    for (let i = 0; i < input.length; i++) {
+      const value = input[i];
+      if (value === 0) continue;
+      const row = layer.kernelOffset + i * layer.units;
+      for (let j = 0; j < layer.units; j++) {
+        output[j] += value * model.weights[row + j];
+      }
+    }
+    if (layer.activation === 'relu') {
+      for (let j = 0; j < output.length; j++) output[j] = Math.max(0, output[j]);
+    }
+    input = output;
+  }
+  const max = Math.max(...input);
+  const exps = Array.from(input, value => Math.exp(value - max));
+  const total = exps.reduce((sum, value) => sum + value, 0);
+  return exps.map(value => value / total);
+}

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+.vscode/
+Data/*
+!Data/README.md
+model_*.keras
+model_*.labels.json
+saved_models/*
+!saved_models/best.keras
+!saved_models/best.labels.json

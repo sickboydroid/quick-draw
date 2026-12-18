@@ -1,0 +1,43 @@
+{
+  "side": 64,
+  "labels": [
+    "sailboat",
+    "car",
+    "guitar",
+    "tree",
+    "flower",
+    "elephant",
+    "apple",
+    "octopus",
+    "clock",
+    "butterfly",
+    "snowman"
+  ],
+  "layers": [
+    {
+      "units": 128,
+      "activation": "relu",
+      "kernelOffset": 0,
+      "biasOffset": 524288
+    },
+    {
+      "units": 128,
+      "activation": "relu",
+      "kernelOffset": 524416,
+      "biasOffset": 540800
+    },
+    {
+      "units": 64,
+      "activation": "relu",
+      "kernelOffset": 540928,
+      "biasOffset": 549120
+    },
+    {
+      "units": 11,
+      "activation": "linear",
+      "kernelOffset": 549184,
+      "biasOffset": 549888
+    }
+  ],
+  "weightCount": 549899
+}
