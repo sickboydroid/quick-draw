@@ -51,7 +51,7 @@ python download_data.py --limit 5000
 
 Individual categories can also be selected with `--classes`, for example `--classes apple butterfly tree`. The script writes one `.npy` file per category to `Data/`. See [the data format and category counts](Data/README.md).
 
-Open `guess_me.ipynb` for the training experiment. It samples from the available data and selects the 11 target categories. The notebook saves the model and matching JSON class labels when training finishes. To export your own trained model to the web demo, run:
+Open `guess_me.ipynb` for the training experiment. It loads up to 10,000 drawings per category for the 11 target classes. The notebook saves the model and matching JSON class labels when training finishes. To export your own trained model to the web demo, run:
 
 ```bash
 python export_model.py --model model_11_final.keras --labels model_11_final.labels.json
@@ -62,7 +62,6 @@ python export_model.py --model model_11_final.keras --labels model_11_final.labe
 ```text
 quick-draw/
 ├── guess_me.ipynb         # Training and evaluation
-├── data_loader.py         # Memory-efficient sampling and normalization
 ├── download_data.py       # Download and rasterize original stroke data
 ├── drawing_ui.py          # Gradio drawing interface
 ├── load_saved_model.py    # Run the included trained model

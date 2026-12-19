@@ -8,7 +8,7 @@ This dataset contains 4,627,848 drawings across 30 categories (18.96 GB). Each i
 - Array shape: `(number_of_drawings, 4096)`.
 - Each row is a flattened 64 × 64 grayscale image in row-major order.
 - Dtype: `uint8`, with 0 for black background and 255 for white strokes.
-- Class labels are assigned alphabetically by filename. There is no predefined train/test split.
+- The training notebook assigns class labels alphabetically by filename for the selected categories. There is no predefined train/test split.
 
 | ID | Category | Drawings |
 | ---: | --- | ---: |
@@ -58,18 +58,10 @@ plt.axis('off')
 plt.show()
 ```
 
-## Loading a balanced training subset
+## Loading a training subset
 
-The project's `data_loader.py` uses memory-mapped files, samples rows without replacement and writes directly into one shuffled output array.
+The [training notebook](../guess_me.ipynb) memory-maps each selected category's `.npy` file and reads its first `max_samples_per_class` drawings. Edit `selected_classes` and `max_samples_per_class` in the first cell to choose the categories and limit.
 
-```python
-from data_loader import load_data
+The notebook splits the flattened 64 × 64 images into training and test sets and normalizes them to [0, 1]. The `mapping` list stores the class names in label order and is saved alongside the trained model.
 
-X, y, mapping = load_data(3_000, dtype=np.float16)
-print(X.shape)  # (90000, 4096)
-print(y.shape)  # (90000,)
-```
-
-`X` is normalized to [0, 1], `y` contains integer class IDs, and `mapping` lists the class names in label order. With 3,000 drawings per class, `X` uses about 737 MB with `float16`, or 1.47 GB with `float32`. Increase the sample count once sufficient RAM is available.
-
-Use `X.shape[1]` as the dense model input dimension and `len(mapping)` as the number of output classes. The alphabetical label order changed when the dataset expanded from 10 to 30 classes. For an older model trained on the 10-class dataset, the original mapping was airplane, bicycle, butterfly, cat, elephant, fish, guitar, house, octopus, pizza. Always save the label mapping alongside a trained model.
+The alphabetical label order changed when the dataset expanded from 10 to 30 classes. For an older model trained on the 10-class dataset, the original mapping was airplane, bicycle, butterfly, cat, elephant, fish, guitar, house, octopus, pizza. Always use the label mapping saved alongside a trained model.
