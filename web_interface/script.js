@@ -33,13 +33,13 @@ const eraser = element.querySelector('.eraser');
 const size = element.querySelector('.size');
 const clear = element.querySelector('.clear');
 const hint = element.querySelector('.canvas-hint');
-const classTrack = element.querySelector('.class-track');
+const classTracks = element.querySelectorAll('.class-track');
 const classCount = element.querySelector('.class-count');
 const status = element.querySelector('.status');
 const results = element.querySelector('.results');
 const classes = model.labels;
 const side = model.side;
-if (classTrack && classCount) {
+if (classTracks.length && classCount) {
   classCount.textContent = `${classes.length} categories`;
 
   // Cycle through the vocabulary in short, continuously scrolling groups.
@@ -49,7 +49,7 @@ if (classTrack && classCount) {
     [vocabulary[i], vocabulary[j]] = [vocabulary[j], vocabulary[i]];
   }
   let wordIndex = 0;
-  function showNextWords() {
+  function showNextWords(track) {
     const words = Array.from({ length: Math.min(18, classes.length) }, () => {
       const word = vocabulary[wordIndex % vocabulary.length];
       wordIndex++;
@@ -62,10 +62,12 @@ if (classTrack && classCount) {
       item.textContent = word;
       strip.append(item);
     }
-    classTrack.replaceChildren(strip, strip.cloneNode(true));
+    track.replaceChildren(strip, strip.cloneNode(true));
   }
-  showNextWords();
-  classTrack.addEventListener('animationiteration', showNextWords);
+  for (const track of classTracks) {
+    showNextWords(track);
+    track.addEventListener('animationiteration', () => showNextWords(track));
+  }
 }
 
 const rows = Array.from({length: Math.min(5, classes.length)}, () => {

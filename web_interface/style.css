@@ -56,8 +56,9 @@ body { user-select: none; -webkit-user-select: none; }
 .class-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
 .class-heading h3 { margin: 0; color: var(--ink); font-size: 14px; font-weight: 650; }
 .class-count { color: var(--muted); white-space: nowrap; font-size: 12px; font-variant-numeric: tabular-nums; }
-.class-window { overflow: hidden; mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent); }
-.class-track { display: flex; width: max-content; animation: moving-words 36s linear infinite; }
+.class-window { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; overflow: hidden; mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent); }
+.class-track { display: flex; flex: none; width: max-content; animation: moving-words 36s linear infinite; }
+.class-track-reverse { animation-direction: reverse; animation-duration: 42s; }
 .class-strip { display: flex; flex: none; align-items: center; gap: 8px; padding-right: 8px; }
 .class-strip span { padding: 5px 10px; border: 1px solid #413d36; border-radius: 20px; white-space: nowrap; color: #cfc6b7; background: #2c2a26; text-transform: capitalize; font-size: 13px; }
 @keyframes moving-words { from { transform: translateX(0); } to { transform: translateX(-50%); } }
