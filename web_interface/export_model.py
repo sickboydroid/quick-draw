@@ -43,8 +43,8 @@ def export_model(model_path, labels_path, output_dir):
 if __name__ == "__main__":
     root = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", type=Path, default=root / "saved_models/best.keras")
-    parser.add_argument("--labels", type=Path, default=root / "saved_models/best.labels.json")
-    parser.add_argument("--output", type=Path, default=root / "web_interface")
+    parser.add_argument("--model", type=Path, required=True)
+    parser.add_argument("--labels", type=Path, required=True)
+    parser.add_argument("--output", type=Path, default=root)
     args = parser.parse_args()
     export_model(args.model, args.labels, args.output)

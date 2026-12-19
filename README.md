@@ -20,41 +20,41 @@ The included trained model recognizes **apple, butterfly, car, clock, elephant, 
 
 ## Getting started
 
-The pretrained model is included, so downloading training data is optional for inference.
+The browser demo includes the trained weights. To run it locally:
 
 ```bash
 git clone https://github.com/sickboydroid/quick-draw.git
 cd quick-draw
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python load_saved_model.py
+python -m http.server 8000 --directory web_interface
 ```
 
-Open the local Gradio link printed in the terminal. To run the static browser demo locally instead, use `python -m http.server 8000 --directory web_interface` and open `http://localhost:8000`.
+Open `http://localhost:8000`.
 
 ## Dataset and training
 
 The data comes from Google's [Quick, Draw! dataset](https://github.com/googlecreativelab/quickdraw-dataset). I selected 30 familiar categories and rasterized their original simplified stroke coordinates at 64 × 64. The complete subset contains 4,627,848 drawings and occupies about 19 GB as NumPy arrays.
 
-To reproduce the dataset:
+To download the dataset and train a model, install the Python dependencies from the project directory:
 
 ```bash
-python download_data.py
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python download/download_data.py
 ```
 
 For a smaller experiment, download a limited number of drawings for each of the 30 categories:
 
 ```bash
-python download_data.py --limit 5000
+python download/download_data.py --limit 5000
 ```
 
-Individual categories can also be selected with `--classes`, for example `--classes apple butterfly tree`. The script writes one `.npy` file per category to `Data/`. See [the data format and category counts](Data/README.md).
+Individual categories can also be selected with `--classes`, for example `--classes apple butterfly tree`. The script writes one `.npy` file per category to `Data/`. See [the data format and category counts](download/README.md).
 
 Open `guess_me.ipynb` for the training experiment. It loads up to 10,000 drawings per category for the 11 target classes. The notebook saves the model and matching JSON class labels when training finishes. To export your own trained model to the web demo, run:
 
 ```bash
-python export_model.py --model model_11_final.keras --labels model_11_final.labels.json
+python web_interface/export_model.py --model model_11_final.keras --labels model_11_final.labels.json
 ```
 
 ## Project structure
@@ -62,12 +62,9 @@ python export_model.py --model model_11_final.keras --labels model_11_final.labe
 ```text
 quick-draw/
 ├── guess_me.ipynb         # Training and evaluation
-├── download_data.py       # Download and rasterize original stroke data
-├── drawing_ui.py          # Gradio drawing interface
-├── load_saved_model.py    # Run the included trained model
-├── export_model.py        # Export model weights for browser inference
-├── saved_models/          # Pretrained model and its label mapping
-├── web_interface/         # Static browser implementation
+├── download/              # Dataset downloader and documentation
+├── web_interface/         # Browser demo, weights and model exporter
+├── requirements.txt      # Dataset and notebook dependencies
 └── assets/                # Demo recording
 ```
 

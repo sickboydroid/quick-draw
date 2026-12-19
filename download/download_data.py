@@ -134,7 +134,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--classes", nargs="+", choices=COUNTS, default=list(COUNTS))
     parser.add_argument("--limit", type=int, help="Keep the first N drawings per class")
-    parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parent / "Data")
+    parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parent.parent / "Data")
     args = parser.parse_args()
     if args.limit is not None and args.limit <= 0:
         parser.error("--limit must be positive")

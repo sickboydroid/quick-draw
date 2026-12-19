@@ -46,7 +46,7 @@ This dataset contains 4,627,848 drawings across 30 categories (18.96 GB). Each i
 
 ## Loading and displaying a drawing
 
-From the `quick_draw` project directory:
+From the `quick-draw` project directory:
 
 ```python
 import numpy as np
