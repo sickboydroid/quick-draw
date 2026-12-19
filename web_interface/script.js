@@ -1,4 +1,4 @@
-import { loadModel, predictDrawing } from './model.js?v=2';
+import { loadModel } from './model.js?v=3';
 
 const element = document.querySelector('.drawing-app');
 const loading = element.querySelector('.model-loading');
@@ -13,6 +13,7 @@ try {
     const percent = Math.floor(fraction * 100);
     loadingProgress.value = percent;
     loadingPercent.textContent = `${percent}%`;
+    if (percent === 100) loadingMessage.textContent = 'Preparing model…';
   });
 } catch (error) {
   if (loading) {
@@ -32,16 +33,41 @@ const eraser = element.querySelector('.eraser');
 const size = element.querySelector('.size');
 const clear = element.querySelector('.clear');
 const hint = element.querySelector('.canvas-hint');
-const classList = element.querySelector('.class-list');
+const classTrack = element.querySelector('.class-track');
+const classCount = element.querySelector('.class-count');
 const status = element.querySelector('.status');
 const results = element.querySelector('.results');
 const classes = model.labels;
 const side = model.side;
-classes.forEach(name => {
-  const item = document.createElement('li');
-  item.textContent = name;
-  classList.append(item);
-});
+if (classTrack && classCount) {
+  classCount.textContent = `${classes.length} categories`;
+
+  // Cycle through the vocabulary in short, continuously scrolling groups.
+  const vocabulary = [...classes];
+  for (let i = vocabulary.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [vocabulary[i], vocabulary[j]] = [vocabulary[j], vocabulary[i]];
+  }
+  let wordIndex = 0;
+  function showNextWords() {
+    const words = Array.from({ length: Math.min(18, classes.length) }, () => {
+      const word = vocabulary[wordIndex % vocabulary.length];
+      wordIndex++;
+      return word;
+    });
+    const strip = document.createElement('div');
+    strip.className = 'class-strip';
+    for (const word of words) {
+      const item = document.createElement('span');
+      item.textContent = word;
+      strip.append(item);
+    }
+    classTrack.replaceChildren(strip, strip.cloneNode(true));
+  }
+  showNextWords();
+  classTrack.addEventListener('animationiteration', showNextWords);
+}
+
 const rows = Array.from({length: Math.min(5, classes.length)}, () => {
   const row = document.createElement('div');
   row.className = 'result';
@@ -153,7 +179,7 @@ function modelPixels() {
   reducedCtx.clearRect(0, 0, side, side);
   reducedCtx.drawImage(canvas, left, top, w, h, (side - destW) / 2, (side - destH) / 2, destW, destH);
   const rgba = reducedCtx.getImageData(0, 0, side, side).data;
-  return Array.from({length: side * side}, (_, i) => rgba[i * 4 + 3]);
+  return Uint8Array.from({length: side * side}, (_, i) => rgba[i * 4 + 3]);
 }
 
 function showScores(scores) {
@@ -196,7 +222,7 @@ async function predict() {
   inFlight = true;
   lastRequest = performance.now();
   try {
-    const scores = predictDrawing(pixels, model);
+    const scores = await model.predict(pixels);
     if (generation === currentGeneration) {
       showScores(scores);
       status.textContent = '';

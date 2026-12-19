@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Draw a sketch and see a neural network classify it in your browser.">
   <title>Guess my drawing</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <main class="drawing-app">
@@ -42,12 +42,17 @@
       </div>
       <p class="status" role="status"></p>
       <div class="class-section">
-        <h3>Recognizable drawings</h3>
-        <ul class="class-list"></ul>
+        <div class="class-heading">
+          <h3>What can I guess?</h3>
+          <span class="class-count"></span>
+        </div>
+        <div class="class-window" aria-hidden="true">
+          <div class="class-track"></div>
+        </div>
       </div>
     </section>
   </div>
 </main>
-<script type="module" src="script.js?v=2"></script>
+<script type="module" src="script.js?v=3"></script>
 </body>
 </html>

@@ -52,10 +52,16 @@ body { user-select: none; -webkit-user-select: none; }
 .result.is-top .result-caption, .result.is-top .result-pct { color: #f0d8b9; font-weight: 700; }
 .status { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
 .status:empty { display: none; }
-.class-section { border-top: 1px solid var(--border); margin-top: 18px; padding-top: 14px; }
-.class-section h3 { margin: 0 0 10px; color: var(--ink); font-size: 14px; font-weight: 650; }
-.class-list { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; list-style: none; }
-.class-list li { padding: 3px 8px; border: 1px solid #403e38; border-radius: 5px; color: #c4beb2; font-size: 12px; line-height: 1.45; text-transform: capitalize; background: #272623; }
+.class-section { border-top: 1px solid var(--border); margin-top: 18px; padding-top: 16px; }
+.class-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.class-heading h3 { margin: 0; color: var(--ink); font-size: 14px; font-weight: 650; }
+.class-count { color: var(--muted); white-space: nowrap; font-size: 12px; font-variant-numeric: tabular-nums; }
+.class-window { overflow: hidden; mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent); }
+.class-track { display: flex; width: max-content; animation: moving-words 36s linear infinite; }
+.class-strip { display: flex; flex: none; align-items: center; gap: 8px; padding-right: 8px; }
+.class-strip span { padding: 5px 10px; border: 1px solid #413d36; border-radius: 20px; white-space: nowrap; color: #cfc6b7; background: #2c2a26; text-transform: capitalize; font-size: 13px; }
+@keyframes moving-words { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.class-window:hover .class-track { animation-play-state: paused; }
 @media(max-width: 800px) {
   .drawing-app { padding: 8px 4px 14px; }
   .app-header { margin-bottom: 12px; }
@@ -81,4 +87,4 @@ body { user-select: none; -webkit-user-select: none; }
   .brush-size { grid-row: 2; grid-column: 1 / -1; }
   .clear { margin-left: 0; }
 }
-@media(prefers-reduced-motion: reduce) { .bar { transition: none; } }
+@media(prefers-reduced-motion: reduce) { .bar { transition: none; } .class-track { animation: none; } }
