@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Draw a sketch and see a neural network classify it in your browser.">
   <title>Guess my drawing</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <main class="drawing-app">
@@ -16,20 +16,29 @@
   <div class="workspace">
     <section class="drawing-panel" aria-label="Drawing pad">
       <div class="tools">
-        <button type="button" class="tool brush" aria-pressed="true">Brush</button>
-        <button type="button" class="tool eraser" aria-pressed="false">Eraser</button>
-        <label class="brush-size">Size <input class="size" type="range" min="1" max="6" value="2" step="0.5" aria-label="Brush size"></label>
-        <button type="button" class="tool clear">Clear</button>
+        <button type="button" class="tool brush" aria-pressed="true" disabled>Brush</button>
+        <button type="button" class="tool eraser" aria-pressed="false" disabled>Eraser</button>
+        <label class="brush-size">Size <input class="size" type="range" min="1" max="6" value="2" step="0.5" aria-label="Brush size" disabled></label>
+        <button type="button" class="tool clear" disabled>Clear</button>
       </div>
       <div class="canvas-frame">
         <canvas class="drawing-canvas" width="512" height="512" aria-label="Drawing canvas"></canvas>
-        <div class="canvas-hint">Draw here</div>
+        <div class="canvas-hint" hidden>Draw here</div>
+        <div class="model-loading">
+          <div class="loading-content">
+            <div class="loading-caption">
+              <span class="loading-message" role="status">Loading model…</span>
+              <span class="loading-percent" aria-hidden="true"></span>
+            </div>
+            <progress class="loading-progress" max="100" aria-label="Model download progress"></progress>
+          </div>
+        </div>
       </div>
     </section>
     <section class="prediction-panel" aria-label="Predictions">
       <h2>Top 5</h2>
       <div class="results" aria-live="polite">
-        <p class="empty-prediction">Predictions appear here.</p>
+        <p class="empty-prediction">Loading model…</p>
       </div>
       <p class="status" role="status"></p>
       <div class="class-section">
@@ -39,6 +48,6 @@
     </section>
   </div>
 </main>
-<script type="module" src="script.js"></script>
+<script type="module" src="script.js?v=2"></script>
 </body>
 </html>

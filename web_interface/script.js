@@ -1,11 +1,26 @@
-import { loadModel, predictDrawing } from './model.js';
+import { loadModel, predictDrawing } from './model.js?v=2';
 
 const element = document.querySelector('.drawing-app');
+const loading = element.querySelector('.model-loading');
+const loadingMessage = element.querySelector('.loading-message');
+const loadingProgress = element.querySelector('.loading-progress');
+const loadingPercent = element.querySelector('.loading-percent');
+const emptyPrediction = element.querySelector('.empty-prediction');
 let model;
 try {
-  model = await loadModel();
+  model = await loadModel(fraction => {
+    if (!loading) return;
+    const percent = Math.floor(fraction * 100);
+    loadingProgress.value = percent;
+    loadingPercent.textContent = `${percent}%`;
+  });
 } catch (error) {
-  element.querySelector('.empty-prediction').textContent = 'Unable to load the model. Reload the page to try again.';
+  if (loading) {
+    loadingMessage.textContent = 'Unable to load the model. Reload to try again.';
+    loadingProgress.hidden = true;
+    loadingPercent.hidden = true;
+  }
+  emptyPrediction.textContent = 'Unable to load the model. Reload to try again.';
   console.error(error);
   throw error;
 }
@@ -17,7 +32,6 @@ const eraser = element.querySelector('.eraser');
 const size = element.querySelector('.size');
 const clear = element.querySelector('.clear');
 const hint = element.querySelector('.canvas-hint');
-const emptyPrediction = element.querySelector('.empty-prediction');
 const classList = element.querySelector('.class-list');
 const status = element.querySelector('.status');
 const results = element.querySelector('.results');
@@ -208,3 +222,8 @@ clear.addEventListener('click', () => {
   status.textContent = '';
   selectTool(false);
 });
+
+if (loading) loading.hidden = true;
+hint.hidden = false;
+emptyPrediction.textContent = 'Predictions appear here.';
+for (const control of [brush, eraser, size, clear]) control.disabled = false;

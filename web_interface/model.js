@@ -1,5 +1,5 @@
 // A dense neural network only needs matrix multiplication, ReLU and softmax.
-export async function loadModel() {
+export async function loadModel(onProgress = () => {}) {
   const [metadataResponse, weightsResponse] = await Promise.all([
     fetch(new URL('model.json', import.meta.url)),
     fetch(new URL('weights.bin', import.meta.url)),
@@ -8,11 +8,38 @@ export async function loadModel() {
     throw new Error('Unable to fetch model files');
   }
   const metadata = await metadataResponse.json();
-  const weights = new Float32Array(await weightsResponse.arrayBuffer());
-  if (weights.length !== metadata.weightCount) {
+  const expectedBytes = metadata.weightCount * Float32Array.BYTES_PER_ELEMENT;
+  let buffer;
+
+  if (weightsResponse.body) {
+    const reader = weightsResponse.body.getReader();
+    const bytes = new Uint8Array(expectedBytes);
+    let received = 0;
+    onProgress(0);
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (received + value.byteLength > expectedBytes) {
+        await reader.cancel();
+        throw new Error('Model weights do not match the metadata');
+      }
+      bytes.set(value, received);
+      received += value.byteLength;
+      onProgress(received / expectedBytes);
+    }
+    if (received !== expectedBytes) {
+      throw new Error('Model weights do not match the metadata');
+    }
+    buffer = bytes.buffer;
+  } else {
+    buffer = await weightsResponse.arrayBuffer();
+  }
+
+  if (buffer.byteLength !== expectedBytes) {
     throw new Error('Model weights do not match the metadata');
   }
-  return { ...metadata, weights };
+  onProgress(1);
+  return { ...metadata, weights: new Float32Array(buffer) };
 }
 
 export function predictDrawing(pixels, model) {
