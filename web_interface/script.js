@@ -1,4 +1,4 @@
-import { loadModel } from './model.js?v=6';
+import { loadModel } from './model.js?v=7';
 
 const element = document.querySelector('.drawing-app');
 const loading = element.querySelector('.model-loading');
@@ -6,40 +6,36 @@ const loadingMessage = element.querySelector('.loading-message');
 const loadingProgress = element.querySelector('.loading-progress');
 const loadingPercent = element.querySelector('.loading-percent');
 const emptyPrediction = element.querySelector('.empty-prediction');
-const modelId = document.body.dataset.model;
+const defaultModelId = document.body.dataset.model;
 const modelLinks = element.querySelector('.model-links');
+const modelCatalog = new Map();
+let selectedModelId = defaultModelId;
+let loadingModel = false;
+let model = null;
+let classes = [];
+let side = 64;
 
-async function showModelLinks() {
+async function showModelOptions() {
   const response = await fetch('models.json', {cache: 'no-cache'});
   if (!response.ok) throw new Error('Unable to fetch the model list');
   for (const entry of await response.json()) {
-    const link = document.createElement('a');
-    link.href = entry.id === '200' ? './' : entry.id + '/';
-    link.textContent = entry.name;
-    if (entry.id === modelId) link.setAttribute('aria-current', 'page');
-    modelLinks.append(link);
+    modelCatalog.set(entry.id, entry);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.model = entry.id;
+    button.textContent = entry.name;
+    button.addEventListener('click', () => switchModel(entry.id));
+    modelLinks.append(button);
   }
+  updateModelOptions();
+  if (!model) setCategories(modelCatalog.get(selectedModelId)?.labels || []);
 }
-showModelLinks().catch(console.error);
 
-let model;
-try {
-  model = await loadModel(modelId, fraction => {
-    if (!loading) return;
-    const percent = Math.floor(fraction * 100);
-    loadingProgress.value = percent;
-    loadingPercent.textContent = `${percent}%`;
-    if (percent === 100) loadingMessage.textContent = 'Preparing model…';
-  });
-} catch (error) {
-  if (loading) {
-    loadingMessage.textContent = 'Unable to load the model. Reload to try again.';
-    loadingProgress.hidden = true;
-    loadingPercent.hidden = true;
+function updateModelOptions() {
+  for (const button of modelLinks.querySelectorAll('button')) {
+    button.disabled = loadingModel;
+    button.setAttribute('aria-pressed', String(button.dataset.model === selectedModelId));
   }
-  emptyPrediction.textContent = 'Unable to load the model. Reload to try again.';
-  console.error(error);
-  throw error;
 }
 
 const canvas = element.querySelector('.drawing-canvas');
@@ -50,13 +46,18 @@ const size = element.querySelector('.size');
 const clear = element.querySelector('.clear');
 const hint = element.querySelector('.canvas-hint');
 const classTracks = element.querySelectorAll('.class-track');
+const classWindow = element.querySelector('.class-window');
 const classCount = element.querySelector('.class-count');
 const status = element.querySelector('.status');
 const results = element.querySelector('.results');
-const classes = model.labels;
-const side = model.side;
-if (classTracks.length && classCount) {
-  classCount.textContent = `${classes.length} categories`;
+function setCategories(labels) {
+  if (labels.length === classes.length && labels.every((label, i) => label === classes[i])) return;
+  classes = labels;
+  showCategories();
+}
+
+function showCategories() {
+  classCount.textContent = classes.length ? `${classes.length} categories` : '';
 
   // Shuffle once and give each row a different part of the vocabulary.
   const vocabulary = [...classes];
@@ -65,6 +66,8 @@ if (classTracks.length && classCount) {
     [vocabulary[i], vocabulary[j]] = [vocabulary[j], vocabulary[i]];
   }
   for (const [index, track] of classTracks.entries()) {
+    track.replaceChildren();
+    if (!classes.length) continue;
     const strip = document.createElement('div');
     strip.className = 'class-strip';
     for (const word of vocabulary.filter((_, i) => i % classTracks.length === index)) {
@@ -72,13 +75,39 @@ if (classTracks.length && classCount) {
       item.textContent = word;
       strip.append(item);
     }
-    track.append(strip, strip.cloneNode(true));
-    // Keep the speed consistent regardless of label lengths or screen width.
-    track.style.animationDuration = `${strip.getBoundingClientRect().width / 22}s`;
+    track.append(strip);
+  }
+  layoutCategoryRows();
+}
+
+function layoutCategoryRows() {
+  for (const track of classTracks) {
+    const row = track.parentElement;
+    track.style.animationName = 'none';
+    row.classList.remove('is-scrolling');
+    const strip = track.firstElementChild;
+    if (!strip) continue;
+    track.replaceChildren(strip);
+
+    if (strip.getBoundingClientRect().width > row.clientWidth) {
+      row.classList.add('is-scrolling');
+      track.append(strip.cloneNode(true));
+      track.style.animationDuration = `${strip.getBoundingClientRect().width / 22}s`;
+      track.style.animationName = '';
+    }
   }
 }
 
-const rows = Array.from({length: Math.min(5, classes.length)}, () => {
+let categoryWidth = 0;
+new ResizeObserver(([entry]) => {
+  const width = entry.contentRect.width;
+  if (width !== categoryWidth) {
+    categoryWidth = width;
+    layoutCategoryRows();
+  }
+}).observe(classWindow);
+
+const rows = Array.from({length: 5}, () => {
   const row = document.createElement('div');
   row.className = 'result';
   row.hidden = true;
@@ -145,7 +174,7 @@ function stroke(a, b) {
 }
 
 canvas.addEventListener('pointerdown', event => {
-  if (pointer !== null || event.button !== 0) return;
+  if (!model || pointer !== null || event.button !== 0) return;
   event.preventDefault();
   pointer = event.pointerId;
   canvas.setPointerCapture(pointer);
@@ -214,12 +243,14 @@ function showScores(scores) {
 
 // Keep predictions live while drawing, with at most one request in flight.
 function schedule() {
-  if (inFlight || predictionTimer !== null || sentRevision === revision) return;
+  if (!model || inFlight || predictionTimer !== null || sentRevision === revision) return;
   const delay = Math.max(0, 160 - (performance.now() - lastRequest));
   predictionTimer = setTimeout(predict, delay);
 }
 async function predict() {
   predictionTimer = null;
+  const currentModel = model;
+  if (!currentModel) return;
   sentRevision = revision;
   const currentGeneration = generation;
   const pixels = modelPixels();
@@ -232,17 +263,21 @@ async function predict() {
   inFlight = true;
   lastRequest = performance.now();
   try {
-    const scores = await model.predict(pixels);
+    const scores = await currentModel.predict(pixels);
     if (generation === currentGeneration) {
       showScores(scores);
       status.textContent = '';
     }
   } catch (error) {
-    if (generation === currentGeneration) status.textContent = 'Prediction failed. Check the model.';
-    console.error(error);
+    if (generation === currentGeneration) {
+      status.textContent = 'Prediction failed. Check the model.';
+      console.error(error);
+    }
   } finally {
-    inFlight = false;
-    schedule();
+    if (model === currentModel) {
+      inFlight = false;
+      schedule();
+    }
   }
 }
 clear.addEventListener('click', () => {
@@ -259,7 +294,63 @@ clear.addEventListener('click', () => {
   selectTool(false);
 });
 
-if (loading) loading.hidden = true;
-hint.hidden = false;
-emptyPrediction.textContent = 'Predictions appear here.';
-for (const control of [brush, eraser, size, clear]) control.disabled = false;
+async function switchModel(modelId) {
+  if (loadingModel || (model && modelId === selectedModelId)) return;
+
+  loadingModel = true;
+  selectedModelId = modelId;
+  updateModelOptions();
+
+  releasePointer();
+  clearTimeout(predictionTimer);
+  predictionTimer = null;
+  generation++;
+  inFlight = false;
+  if (model) model.dispose();
+  model = null;
+  setCategories(modelCatalog.get(modelId)?.labels || []);
+  showScores(null);
+  status.textContent = '';
+
+  for (const control of [brush, eraser, size, clear]) control.disabled = true;
+  hint.hidden = true;
+  loading.hidden = false;
+  loadingMessage.textContent = 'Loading model…';
+  loadingProgress.removeAttribute('value');
+  loadingProgress.hidden = false;
+  loadingPercent.textContent = '';
+  loadingPercent.hidden = false;
+  emptyPrediction.textContent = 'Loading model…';
+
+  try {
+    model = await loadModel(modelId, fraction => {
+      const percent = Math.floor(fraction * 100);
+      loadingProgress.value = percent;
+      loadingPercent.textContent = `${percent}%`;
+      if (percent === 100) loadingMessage.textContent = 'Preparing model…';
+    });
+    setCategories(model.labels);
+    side = model.side;
+    reduced.width = reduced.height = side;
+    reducedCtx.imageSmoothingEnabled = true;
+    reducedCtx.imageSmoothingQuality = 'high';
+
+    loading.hidden = true;
+    emptyPrediction.textContent = 'Predictions appear here.';
+    for (const control of [brush, eraser, size, clear]) control.disabled = false;
+    revision++;
+    schedule();
+  } catch (error) {
+    loadingMessage.textContent = 'Unable to load the model. Select a model to retry.';
+    loadingProgress.hidden = true;
+    loadingPercent.hidden = true;
+    emptyPrediction.textContent = 'Unable to load the model.';
+    console.error(error);
+  } finally {
+    loadingModel = false;
+    updateModelOptions();
+  }
+}
+
+showModelOptions().catch(console.error);
+switchModel(defaultModelId);

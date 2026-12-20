@@ -1,7 +1,7 @@
 // Manage the browser's local inference worker. Only one prediction is in flight.
 export function loadModel(modelId = '200', onProgress = () => {}) {
   return new Promise((resolve, reject) => {
-    const workerURL = new URL('inference-worker.js?v=6', import.meta.url);
+    const workerURL = new URL('inference-worker.js?v=7', import.meta.url);
     workerURL.searchParams.set('model', modelId);
     const worker = new Worker(workerURL);
     let pending = null;
@@ -32,7 +32,12 @@ export function loadModel(modelId = '200', onProgress = () => {}) {
         onProgress(data.fraction);
       } else if (data.type === 'ready') {
         ready = true;
-        resolve({ side: data.side, labels: data.labels, predict });
+        resolve({
+          side: data.side,
+          labels: data.labels,
+          predict,
+          dispose: () => fail(new Error('Model unloaded'))
+        });
       } else if (data.type === 'prediction' || data.type === 'predictionError') {
         const request = pending;
         pending = null;

@@ -38,4 +38,4 @@ plt.axis('off')
 plt.show()
 ```
 
-The [CNN training notebook](../train.ipynb) loads one stage at a time to keep memory usage manageable. It reserves fixed test and validation samples from each category and normalizes images to [0, 1] before training.
+The [CNN training script](../train.py) loads one stage at a time to keep memory usage manageable. It reserves fixed test and validation samples from each category and normalizes images to [0, 1] before training.

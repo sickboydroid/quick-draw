@@ -14,5 +14,5 @@ saved_models/latest_*
 saved_models/*.tmp.keras
 
 # Browser assets generated from the checkpoints.
-web_interface/[0-9]*/
+web_interface/models/
 web_interface/models.json

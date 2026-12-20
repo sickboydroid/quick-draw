@@ -5,15 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Draw a sketch and see a neural network classify it in your browser.">
   <title>Guess my drawing</title>
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body data-model="200">
 <main class="drawing-app">
   <header class="app-header">
     <h1>Guess my drawing<span>.</span></h1>
-    <a class="source-link" href="https://github.com/sickboydroid/quick-draw" target="_blank" rel="noopener">Source code ↗</a>
+    <nav class="header-links" aria-label="Main navigation">
+      <a class="gallery-link" href="categories/">Browse categories</a>
+      <a class="source-link" href="https://github.com/sickboydroid/quick-draw" target="_blank" rel="noopener">Source code ↗</a>
+    </nav>
   </header>
-  <nav class="model-links" aria-label="Choose a model"></nav>
+  <div class="model-links" role="group" aria-label="Choose a model"></div>
   <div class="workspace">
     <section class="drawing-panel" aria-label="Drawing pad">
       <div class="tools">
@@ -48,14 +51,14 @@
           <span class="class-count"></span>
         </div>
         <div class="class-window" aria-hidden="true">
-          <div class="class-track"></div>
-          <div class="class-track class-track-reverse"></div>
-          <div class="class-track"></div>
+          <div class="class-row"><div class="class-track"></div></div>
+          <div class="class-row"><div class="class-track class-track-reverse"></div></div>
+          <div class="class-row"><div class="class-track"></div></div>
         </div>
       </div>
     </section>
   </div>
 </main>
-<script type="module" src="script.js?v=7"></script>
+<script type="module" src="script.js?v=10"></script>
 </body>
 </html>

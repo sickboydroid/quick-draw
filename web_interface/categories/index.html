@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse example drawings from every Quick Draw category.">
+  <title>All categories · Quick Draw</title>
+  <link rel="stylesheet" href="../style.css?v=9">
+</head>
+<body>
+<main class="drawing-app category-gallery">
+  <header class="app-header">
+    <h1>All categories<span>.</span></h1>
+    <a class="gallery-link" href="../">← Back to drawing</a>
+  </header>
+  <div class="gallery-toolbar">
+    <input class="gallery-search" type="search" aria-label="Search categories" placeholder="Search categories" disabled>
+    <p class="gallery-count" role="status">Loading categories…</p>
+  </div>
+  <ul class="gallery-grid" aria-label="Category examples"></ul>
+</main>
+<script type="module" src="gallery.js"></script>
+</body>
+</html>

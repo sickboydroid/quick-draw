@@ -1,0 +1,2075 @@
+{
+  "model": "model_345_best.keras",
+  "examples": {
+    "The Eiffel Tower": {
+      "index": 6283,
+      "confidence": 0.9997637867927551,
+      "predicted": "The Eiffel Tower",
+      "candidates": 100
+    },
+    "The Great Wall of China": {
+      "index": 7176,
+      "confidence": 0.9336520433425903,
+      "predicted": "The Great Wall of China",
+      "candidates": 100
+    },
+    "The Mona Lisa": {
+      "index": 4857,
+      "confidence": 0.9987384676933289,
+      "predicted": "The Mona Lisa",
+      "candidates": 100
+    },
+    "aircraft carrier": {
+      "index": 2163,
+      "confidence": 0.492428719997406,
+      "predicted": "aircraft carrier",
+      "candidates": 100
+    },
+    "airplane": {
+      "index": 2657,
+      "confidence": 0.9913490414619446,
+      "predicted": "airplane",
+      "candidates": 100
+    },
+    "alarm clock": {
+      "index": 6333,
+      "confidence": 0.9998583793640137,
+      "predicted": "alarm clock",
+      "candidates": 100
+    },
+    "ambulance": {
+      "index": 117,
+      "confidence": 0.9638276100158691,
+      "predicted": "ambulance",
+      "candidates": 100
+    },
+    "angel": {
+      "index": 8638,
+      "confidence": 0.9999396800994873,
+      "predicted": "angel",
+      "candidates": 100
+    },
+    "animal migration": {
+      "index": 20,
+      "confidence": 0.95208740234375,
+      "predicted": "animal migration",
+      "candidates": 100
+    },
+    "ant": {
+      "index": 1226,
+      "confidence": 0.9980699419975281,
+      "predicted": "ant",
+      "candidates": 100
+    },
+    "anvil": {
+      "index": 8842,
+      "confidence": 0.9998489618301392,
+      "predicted": "anvil",
+      "candidates": 100
+    },
+    "apple": {
+      "index": 3178,
+      "confidence": 0.9994233846664429,
+      "predicted": "apple",
+      "candidates": 100
+    },
+    "arm": {
+      "index": 4973,
+      "confidence": 0.9364023804664612,
+      "predicted": "arm",
+      "candidates": 100
+    },
+    "asparagus": {
+      "index": 6324,
+      "confidence": 0.8189308643341064,
+      "predicted": "asparagus",
+      "candidates": 100
+    },
+    "axe": {
+      "index": 6900,
+      "confidence": 0.9955293536186218,
+      "predicted": "axe",
+      "candidates": 100
+    },
+    "backpack": {
+      "index": 3789,
+      "confidence": 0.9976296424865723,
+      "predicted": "backpack",
+      "candidates": 100
+    },
+    "banana": {
+      "index": 7267,
+      "confidence": 0.9376591444015503,
+      "predicted": "banana",
+      "candidates": 100
+    },
+    "bandage": {
+      "index": 5614,
+      "confidence": 0.9973793029785156,
+      "predicted": "bandage",
+      "candidates": 100
+    },
+    "barn": {
+      "index": 963,
+      "confidence": 0.9682437181472778,
+      "predicted": "barn",
+      "candidates": 100
+    },
+    "baseball bat": {
+      "index": 7620,
+      "confidence": 0.9972167015075684,
+      "predicted": "baseball bat",
+      "candidates": 100
+    },
+    "baseball": {
+      "index": 4572,
+      "confidence": 0.9885838031768799,
+      "predicted": "baseball",
+      "candidates": 100
+    },
+    "basket": {
+      "index": 1301,
+      "confidence": 0.9802185297012329,
+      "predicted": "basket",
+      "candidates": 100
+    },
+    "basketball": {
+      "index": 6382,
+      "confidence": 0.9880149960517883,
+      "predicted": "basketball",
+      "candidates": 100
+    },
+    "bat": {
+      "index": 6213,
+      "confidence": 0.9923036694526672,
+      "predicted": "bat",
+      "candidates": 100
+    },
+    "bathtub": {
+      "index": 9029,
+      "confidence": 0.987761378288269,
+      "predicted": "bathtub",
+      "candidates": 100
+    },
+    "beach": {
+      "index": 7384,
+      "confidence": 0.7415241599082947,
+      "predicted": "beach",
+      "candidates": 100
+    },
+    "bear": {
+      "index": 4346,
+      "confidence": 0.9575871229171753,
+      "predicted": "bear",
+      "candidates": 100
+    },
+    "beard": {
+      "index": 1179,
+      "confidence": 0.955917477607727,
+      "predicted": "beard",
+      "candidates": 100
+    },
+    "bed": {
+      "index": 7247,
+      "confidence": 0.9884564876556396,
+      "predicted": "bed",
+      "candidates": 100
+    },
+    "bee": {
+      "index": 104,
+      "confidence": 0.9977163076400757,
+      "predicted": "bee",
+      "candidates": 100
+    },
+    "belt": {
+      "index": 1939,
+      "confidence": 0.9590998888015747,
+      "predicted": "belt",
+      "candidates": 100
+    },
+    "bench": {
+      "index": 8265,
+      "confidence": 0.9434075355529785,
+      "predicted": "bench",
+      "candidates": 100
+    },
+    "bicycle": {
+      "index": 9054,
+      "confidence": 0.8737243413925171,
+      "predicted": "bicycle",
+      "candidates": 100
+    },
+    "binoculars": {
+      "index": 4717,
+      "confidence": 0.9993332028388977,
+      "predicted": "binoculars",
+      "candidates": 100
+    },
+    "bird": {
+      "index": 5943,
+      "confidence": 0.8204120397567749,
+      "predicted": "bird",
+      "candidates": 100
+    },
+    "birthday cake": {
+      "index": 2698,
+      "confidence": 0.798774778842926,
+      "predicted": "birthday cake",
+      "candidates": 100
+    },
+    "blackberry": {
+      "index": 490,
+      "confidence": 0.8722096681594849,
+      "predicted": "blackberry",
+      "candidates": 100
+    },
+    "blueberry": {
+      "index": 7425,
+      "confidence": 0.9484297633171082,
+      "predicted": "blueberry",
+      "candidates": 100
+    },
+    "book": {
+      "index": 6103,
+      "confidence": 0.9745808243751526,
+      "predicted": "book",
+      "candidates": 100
+    },
+    "boomerang": {
+      "index": 8661,
+      "confidence": 0.9995137453079224,
+      "predicted": "boomerang",
+      "candidates": 100
+    },
+    "bottlecap": {
+      "index": 1705,
+      "confidence": 0.9767462015151978,
+      "predicted": "bottlecap",
+      "candidates": 100
+    },
+    "bowtie": {
+      "index": 221,
+      "confidence": 0.9999591112136841,
+      "predicted": "bowtie",
+      "candidates": 100
+    },
+    "bracelet": {
+      "index": 4274,
+      "confidence": 0.9656038284301758,
+      "predicted": "bracelet",
+      "candidates": 100
+    },
+    "brain": {
+      "index": 8874,
+      "confidence": 0.8385052680969238,
+      "predicted": "brain",
+      "candidates": 100
+    },
+    "bread": {
+      "index": 4922,
+      "confidence": 0.9986097812652588,
+      "predicted": "bread",
+      "candidates": 100
+    },
+    "bridge": {
+      "index": 4540,
+      "confidence": 0.9396566152572632,
+      "predicted": "bridge",
+      "candidates": 100
+    },
+    "broccoli": {
+      "index": 2369,
+      "confidence": 0.9669519662857056,
+      "predicted": "broccoli",
+      "candidates": 100
+    },
+    "broom": {
+      "index": 3420,
+      "confidence": 0.8823882341384888,
+      "predicted": "broom",
+      "candidates": 100
+    },
+    "bucket": {
+      "index": 5621,
+      "confidence": 0.9877575635910034,
+      "predicted": "bucket",
+      "candidates": 100
+    },
+    "bulldozer": {
+      "index": 2581,
+      "confidence": 0.9897164702415466,
+      "predicted": "bulldozer",
+      "candidates": 100
+    },
+    "bus": {
+      "index": 3878,
+      "confidence": 0.730599045753479,
+      "predicted": "bus",
+      "candidates": 100
+    },
+    "bush": {
+      "index": 2583,
+      "confidence": 0.9641457796096802,
+      "predicted": "bush",
+      "candidates": 100
+    },
+    "butterfly": {
+      "index": 9311,
+      "confidence": 0.9999934434890747,
+      "predicted": "butterfly",
+      "candidates": 100
+    },
+    "cactus": {
+      "index": 1091,
+      "confidence": 0.9999055862426758,
+      "predicted": "cactus",
+      "candidates": 100
+    },
+    "cake": {
+      "index": 2459,
+      "confidence": 0.7312758564949036,
+      "predicted": "cake",
+      "candidates": 100
+    },
+    "calculator": {
+      "index": 4525,
+      "confidence": 0.9963233470916748,
+      "predicted": "calculator",
+      "candidates": 100
+    },
+    "calendar": {
+      "index": 7842,
+      "confidence": 0.8080015778541565,
+      "predicted": "calendar",
+      "candidates": 100
+    },
+    "camel": {
+      "index": 6321,
+      "confidence": 0.9999791383743286,
+      "predicted": "camel",
+      "candidates": 100
+    },
+    "camera": {
+      "index": 262,
+      "confidence": 0.9959986209869385,
+      "predicted": "camera",
+      "candidates": 100
+    },
+    "camouflage": {
+      "index": 234,
+      "confidence": 0.5788097381591797,
+      "predicted": "camouflage",
+      "candidates": 100
+    },
+    "campfire": {
+      "index": 7250,
+      "confidence": 0.9999375343322754,
+      "predicted": "campfire",
+      "candidates": 100
+    },
+    "candle": {
+      "index": 45,
+      "confidence": 0.9819567203521729,
+      "predicted": "candle",
+      "candidates": 100
+    },
+    "cannon": {
+      "index": 5663,
+      "confidence": 0.9971988201141357,
+      "predicted": "cannon",
+      "candidates": 100
+    },
+    "canoe": {
+      "index": 4867,
+      "confidence": 0.9888131022453308,
+      "predicted": "canoe",
+      "candidates": 100
+    },
+    "car": {
+      "index": 8716,
+      "confidence": 0.9268209338188171,
+      "predicted": "car",
+      "candidates": 100
+    },
+    "carrot": {
+      "index": 5185,
+      "confidence": 0.9973179697990417,
+      "predicted": "carrot",
+      "candidates": 100
+    },
+    "castle": {
+      "index": 5501,
+      "confidence": 0.9987812638282776,
+      "predicted": "castle",
+      "candidates": 100
+    },
+    "cat": {
+      "index": 8145,
+      "confidence": 0.9978258013725281,
+      "predicted": "cat",
+      "candidates": 100
+    },
+    "ceiling fan": {
+      "index": 4029,
+      "confidence": 0.9989053010940552,
+      "predicted": "ceiling fan",
+      "candidates": 100
+    },
+    "cell phone": {
+      "index": 9580,
+      "confidence": 0.9418245553970337,
+      "predicted": "cell phone",
+      "candidates": 100
+    },
+    "cello": {
+      "index": 7788,
+      "confidence": 0.8924939036369324,
+      "predicted": "cello",
+      "candidates": 100
+    },
+    "chair": {
+      "index": 5017,
+      "confidence": 0.9966073036193848,
+      "predicted": "chair",
+      "candidates": 100
+    },
+    "chandelier": {
+      "index": 5058,
+      "confidence": 0.9989964365959167,
+      "predicted": "chandelier",
+      "candidates": 100
+    },
+    "church": {
+      "index": 4162,
+      "confidence": 0.99992835521698,
+      "predicted": "church",
+      "candidates": 100
+    },
+    "circle": {
+      "index": 8249,
+      "confidence": 0.922977864742279,
+      "predicted": "circle",
+      "candidates": 100
+    },
+    "clarinet": {
+      "index": 6257,
+      "confidence": 0.9529578685760498,
+      "predicted": "clarinet",
+      "candidates": 100
+    },
+    "clock": {
+      "index": 6115,
+      "confidence": 0.9780316948890686,
+      "predicted": "clock",
+      "candidates": 100
+    },
+    "cloud": {
+      "index": 7008,
+      "confidence": 0.9772132039070129,
+      "predicted": "cloud",
+      "candidates": 100
+    },
+    "coffee cup": {
+      "index": 304,
+      "confidence": 0.9653775691986084,
+      "predicted": "coffee cup",
+      "candidates": 100
+    },
+    "compass": {
+      "index": 572,
+      "confidence": 0.90634685754776,
+      "predicted": "compass",
+      "candidates": 100
+    },
+    "computer": {
+      "index": 17,
+      "confidence": 0.9968993663787842,
+      "predicted": "computer",
+      "candidates": 100
+    },
+    "cookie": {
+      "index": 7151,
+      "confidence": 0.9671825170516968,
+      "predicted": "cookie",
+      "candidates": 100
+    },
+    "cooler": {
+      "index": 8601,
+      "confidence": 0.8509371280670166,
+      "predicted": "cooler",
+      "candidates": 100
+    },
+    "couch": {
+      "index": 7502,
+      "confidence": 0.99970942735672,
+      "predicted": "couch",
+      "candidates": 100
+    },
+    "cow": {
+      "index": 3674,
+      "confidence": 0.8531205654144287,
+      "predicted": "cow",
+      "candidates": 100
+    },
+    "crab": {
+      "index": 2782,
+      "confidence": 0.99540114402771,
+      "predicted": "crab",
+      "candidates": 100
+    },
+    "crayon": {
+      "index": 8450,
+      "confidence": 0.8062884211540222,
+      "predicted": "crayon",
+      "candidates": 100
+    },
+    "crocodile": {
+      "index": 8448,
+      "confidence": 0.9036495089530945,
+      "predicted": "crocodile",
+      "candidates": 100
+    },
+    "crown": {
+      "index": 9549,
+      "confidence": 0.9997065663337708,
+      "predicted": "crown",
+      "candidates": 100
+    },
+    "cruise ship": {
+      "index": 448,
+      "confidence": 0.9922230839729309,
+      "predicted": "cruise ship",
+      "candidates": 100
+    },
+    "cup": {
+      "index": 2833,
+      "confidence": 0.9689403772354126,
+      "predicted": "cup",
+      "candidates": 100
+    },
+    "diamond": {
+      "index": 8769,
+      "confidence": 0.999887228012085,
+      "predicted": "diamond",
+      "candidates": 100
+    },
+    "dishwasher": {
+      "index": 2410,
+      "confidence": 0.9122966527938843,
+      "predicted": "dishwasher",
+      "candidates": 100
+    },
+    "diving board": {
+      "index": 7516,
+      "confidence": 0.9875935912132263,
+      "predicted": "diving board",
+      "candidates": 100
+    },
+    "dog": {
+      "index": 1864,
+      "confidence": 0.6147230267524719,
+      "predicted": "dog",
+      "candidates": 100
+    },
+    "dolphin": {
+      "index": 5582,
+      "confidence": 0.9944393634796143,
+      "predicted": "dolphin",
+      "candidates": 100
+    },
+    "donut": {
+      "index": 6602,
+      "confidence": 0.996256947517395,
+      "predicted": "donut",
+      "candidates": 100
+    },
+    "door": {
+      "index": 5236,
+      "confidence": 0.9970558881759644,
+      "predicted": "door",
+      "candidates": 100
+    },
+    "dragon": {
+      "index": 1368,
+      "confidence": 0.5248945951461792,
+      "predicted": "dragon",
+      "candidates": 100
+    },
+    "dresser": {
+      "index": 3602,
+      "confidence": 0.9935630559921265,
+      "predicted": "dresser",
+      "candidates": 100
+    },
+    "drill": {
+      "index": 127,
+      "confidence": 0.9993166923522949,
+      "predicted": "drill",
+      "candidates": 100
+    },
+    "drums": {
+      "index": 2246,
+      "confidence": 0.9970435500144958,
+      "predicted": "drums",
+      "candidates": 100
+    },
+    "duck": {
+      "index": 7888,
+      "confidence": 0.9321510195732117,
+      "predicted": "duck",
+      "candidates": 100
+    },
+    "dumbbell": {
+      "index": 4616,
+      "confidence": 0.9998111128807068,
+      "predicted": "dumbbell",
+      "candidates": 100
+    },
+    "ear": {
+      "index": 813,
+      "confidence": 0.9985540509223938,
+      "predicted": "ear",
+      "candidates": 100
+    },
+    "elbow": {
+      "index": 8877,
+      "confidence": 0.9906361699104309,
+      "predicted": "elbow",
+      "candidates": 100
+    },
+    "elephant": {
+      "index": 2563,
+      "confidence": 0.9827303886413574,
+      "predicted": "elephant",
+      "candidates": 100
+    },
+    "envelope": {
+      "index": 2400,
+      "confidence": 0.9958354234695435,
+      "predicted": "envelope",
+      "candidates": 100
+    },
+    "eraser": {
+      "index": 394,
+      "confidence": 0.9614904522895813,
+      "predicted": "eraser",
+      "candidates": 100
+    },
+    "eye": {
+      "index": 4741,
+      "confidence": 0.9997041821479797,
+      "predicted": "eye",
+      "candidates": 100
+    },
+    "eyeglasses": {
+      "index": 7383,
+      "confidence": 0.9999604225158691,
+      "predicted": "eyeglasses",
+      "candidates": 100
+    },
+    "face": {
+      "index": 3495,
+      "confidence": 0.9821262955665588,
+      "predicted": "face",
+      "candidates": 100
+    },
+    "fan": {
+      "index": 2508,
+      "confidence": 0.9996838569641113,
+      "predicted": "fan",
+      "candidates": 100
+    },
+    "feather": {
+      "index": 5165,
+      "confidence": 0.9616413116455078,
+      "predicted": "feather",
+      "candidates": 100
+    },
+    "fence": {
+      "index": 363,
+      "confidence": 0.997363269329071,
+      "predicted": "fence",
+      "candidates": 100
+    },
+    "finger": {
+      "index": 4888,
+      "confidence": 0.9746060967445374,
+      "predicted": "finger",
+      "candidates": 100
+    },
+    "fire hydrant": {
+      "index": 6170,
+      "confidence": 0.9979739785194397,
+      "predicted": "fire hydrant",
+      "candidates": 100
+    },
+    "fireplace": {
+      "index": 6727,
+      "confidence": 0.9898576736450195,
+      "predicted": "fireplace",
+      "candidates": 100
+    },
+    "firetruck": {
+      "index": 613,
+      "confidence": 0.9912928938865662,
+      "predicted": "firetruck",
+      "candidates": 100
+    },
+    "fish": {
+      "index": 7561,
+      "confidence": 0.9998760223388672,
+      "predicted": "fish",
+      "candidates": 100
+    },
+    "flamingo": {
+      "index": 2595,
+      "confidence": 0.9992464780807495,
+      "predicted": "flamingo",
+      "candidates": 100
+    },
+    "flashlight": {
+      "index": 3635,
+      "confidence": 0.9960969090461731,
+      "predicted": "flashlight",
+      "candidates": 100
+    },
+    "flip flops": {
+      "index": 3827,
+      "confidence": 0.9952644109725952,
+      "predicted": "flip flops",
+      "candidates": 100
+    },
+    "floor lamp": {
+      "index": 8735,
+      "confidence": 0.9993435740470886,
+      "predicted": "floor lamp",
+      "candidates": 100
+    },
+    "flower": {
+      "index": 2096,
+      "confidence": 0.9995997548103333,
+      "predicted": "flower",
+      "candidates": 100
+    },
+    "flying saucer": {
+      "index": 4041,
+      "confidence": 0.9918822646141052,
+      "predicted": "flying saucer",
+      "candidates": 100
+    },
+    "foot": {
+      "index": 2136,
+      "confidence": 0.9802107214927673,
+      "predicted": "foot",
+      "candidates": 100
+    },
+    "fork": {
+      "index": 7547,
+      "confidence": 0.9982668161392212,
+      "predicted": "fork",
+      "candidates": 100
+    },
+    "frog": {
+      "index": 3710,
+      "confidence": 0.978502631187439,
+      "predicted": "frog",
+      "candidates": 100
+    },
+    "frying pan": {
+      "index": 7192,
+      "confidence": 0.9956325888633728,
+      "predicted": "frying pan",
+      "candidates": 100
+    },
+    "garden hose": {
+      "index": 6561,
+      "confidence": 0.3045386075973511,
+      "predicted": "garden hose",
+      "candidates": 100
+    },
+    "garden": {
+      "index": 7545,
+      "confidence": 0.9558385014533997,
+      "predicted": "garden",
+      "candidates": 100
+    },
+    "giraffe": {
+      "index": 7889,
+      "confidence": 0.9999140501022339,
+      "predicted": "giraffe",
+      "candidates": 100
+    },
+    "goatee": {
+      "index": 5286,
+      "confidence": 0.9782780408859253,
+      "predicted": "goatee",
+      "candidates": 100
+    },
+    "golf club": {
+      "index": 8642,
+      "confidence": 0.9864795804023743,
+      "predicted": "golf club",
+      "candidates": 100
+    },
+    "grapes": {
+      "index": 6276,
+      "confidence": 0.947479784488678,
+      "predicted": "grapes",
+      "candidates": 100
+    },
+    "grass": {
+      "index": 6004,
+      "confidence": 0.9831066131591797,
+      "predicted": "grass",
+      "candidates": 100
+    },
+    "guitar": {
+      "index": 2003,
+      "confidence": 0.7269134521484375,
+      "predicted": "guitar",
+      "candidates": 100
+    },
+    "hamburger": {
+      "index": 3164,
+      "confidence": 0.9974639415740967,
+      "predicted": "hamburger",
+      "candidates": 100
+    },
+    "hammer": {
+      "index": 8245,
+      "confidence": 0.992479681968689,
+      "predicted": "hammer",
+      "candidates": 100
+    },
+    "hand": {
+      "index": 2209,
+      "confidence": 0.9963586926460266,
+      "predicted": "hand",
+      "candidates": 100
+    },
+    "harp": {
+      "index": 1413,
+      "confidence": 0.999637246131897,
+      "predicted": "harp",
+      "candidates": 100
+    },
+    "hat": {
+      "index": 8059,
+      "confidence": 0.9998550415039062,
+      "predicted": "hat",
+      "candidates": 100
+    },
+    "headphones": {
+      "index": 1962,
+      "confidence": 0.9999457597732544,
+      "predicted": "headphones",
+      "candidates": 100
+    },
+    "hedgehog": {
+      "index": 9046,
+      "confidence": 0.9828164577484131,
+      "predicted": "hedgehog",
+      "candidates": 100
+    },
+    "helicopter": {
+      "index": 1999,
+      "confidence": 0.9956670999526978,
+      "predicted": "helicopter",
+      "candidates": 100
+    },
+    "helmet": {
+      "index": 7852,
+      "confidence": 0.9925557971000671,
+      "predicted": "helmet",
+      "candidates": 100
+    },
+    "hexagon": {
+      "index": 6025,
+      "confidence": 0.9539532661437988,
+      "predicted": "hexagon",
+      "candidates": 100
+    },
+    "hockey puck": {
+      "index": 6388,
+      "confidence": 0.918565034866333,
+      "predicted": "hockey puck",
+      "candidates": 100
+    },
+    "hockey stick": {
+      "index": 5751,
+      "confidence": 0.945015013217926,
+      "predicted": "hockey stick",
+      "candidates": 100
+    },
+    "horse": {
+      "index": 9706,
+      "confidence": 0.950308084487915,
+      "predicted": "horse",
+      "candidates": 100
+    },
+    "hospital": {
+      "index": 5663,
+      "confidence": 0.9781743288040161,
+      "predicted": "hospital",
+      "candidates": 100
+    },
+    "hot air balloon": {
+      "index": 1759,
+      "confidence": 0.9942808151245117,
+      "predicted": "hot air balloon",
+      "candidates": 100
+    },
+    "hot dog": {
+      "index": 680,
+      "confidence": 0.9088284969329834,
+      "predicted": "hot dog",
+      "candidates": 100
+    },
+    "hot tub": {
+      "index": 3736,
+      "confidence": 0.9367139935493469,
+      "predicted": "hot tub",
+      "candidates": 100
+    },
+    "hourglass": {
+      "index": 2197,
+      "confidence": 0.9999943971633911,
+      "predicted": "hourglass",
+      "candidates": 100
+    },
+    "house plant": {
+      "index": 1377,
+      "confidence": 0.9997285008430481,
+      "predicted": "house plant",
+      "candidates": 100
+    },
+    "house": {
+      "index": 4778,
+      "confidence": 0.9829163551330566,
+      "predicted": "house",
+      "candidates": 100
+    },
+    "hurricane": {
+      "index": 9809,
+      "confidence": 0.5807222127914429,
+      "predicted": "hurricane",
+      "candidates": 100
+    },
+    "ice cream": {
+      "index": 8054,
+      "confidence": 0.9999099969863892,
+      "predicted": "ice cream",
+      "candidates": 100
+    },
+    "jacket": {
+      "index": 277,
+      "confidence": 0.990545392036438,
+      "predicted": "jacket",
+      "candidates": 100
+    },
+    "jail": {
+      "index": 2998,
+      "confidence": 0.9973741769790649,
+      "predicted": "jail",
+      "candidates": 100
+    },
+    "kangaroo": {
+      "index": 9876,
+      "confidence": 0.9974864721298218,
+      "predicted": "kangaroo",
+      "candidates": 100
+    },
+    "key": {
+      "index": 6477,
+      "confidence": 0.9942485094070435,
+      "predicted": "key",
+      "candidates": 100
+    },
+    "keyboard": {
+      "index": 5725,
+      "confidence": 0.9168052077293396,
+      "predicted": "keyboard",
+      "candidates": 100
+    },
+    "knee": {
+      "index": 3384,
+      "confidence": 0.9857797622680664,
+      "predicted": "knee",
+      "candidates": 100
+    },
+    "knife": {
+      "index": 9584,
+      "confidence": 0.9589236974716187,
+      "predicted": "knife",
+      "candidates": 100
+    },
+    "ladder": {
+      "index": 8353,
+      "confidence": 0.999943733215332,
+      "predicted": "ladder",
+      "candidates": 100
+    },
+    "lantern": {
+      "index": 5440,
+      "confidence": 0.9882509112358093,
+      "predicted": "lantern",
+      "candidates": 100
+    },
+    "laptop": {
+      "index": 6507,
+      "confidence": 0.983751118183136,
+      "predicted": "laptop",
+      "candidates": 100
+    },
+    "leaf": {
+      "index": 2891,
+      "confidence": 0.9925174713134766,
+      "predicted": "leaf",
+      "candidates": 100
+    },
+    "leg": {
+      "index": 3056,
+      "confidence": 0.9753463864326477,
+      "predicted": "leg",
+      "candidates": 100
+    },
+    "light bulb": {
+      "index": 2588,
+      "confidence": 0.9712767004966736,
+      "predicted": "light bulb",
+      "candidates": 100
+    },
+    "lighter": {
+      "index": 8331,
+      "confidence": 0.9932945370674133,
+      "predicted": "lighter",
+      "candidates": 100
+    },
+    "lighthouse": {
+      "index": 6630,
+      "confidence": 0.9912506341934204,
+      "predicted": "lighthouse",
+      "candidates": 100
+    },
+    "lightning": {
+      "index": 664,
+      "confidence": 0.9959069490432739,
+      "predicted": "lightning",
+      "candidates": 100
+    },
+    "line": {
+      "index": 3205,
+      "confidence": 0.9093133211135864,
+      "predicted": "line",
+      "candidates": 100
+    },
+    "lion": {
+      "index": 4511,
+      "confidence": 0.9994408488273621,
+      "predicted": "lion",
+      "candidates": 100
+    },
+    "lipstick": {
+      "index": 2490,
+      "confidence": 0.9756318926811218,
+      "predicted": "lipstick",
+      "candidates": 100
+    },
+    "lobster": {
+      "index": 3764,
+      "confidence": 0.9511638879776001,
+      "predicted": "lobster",
+      "candidates": 100
+    },
+    "lollipop": {
+      "index": 9750,
+      "confidence": 0.9805592894554138,
+      "predicted": "lollipop",
+      "candidates": 100
+    },
+    "mailbox": {
+      "index": 4395,
+      "confidence": 0.9965038299560547,
+      "predicted": "mailbox",
+      "candidates": 100
+    },
+    "map": {
+      "index": 9365,
+      "confidence": 0.961414635181427,
+      "predicted": "map",
+      "candidates": 100
+    },
+    "marker": {
+      "index": 2372,
+      "confidence": 0.5526142716407776,
+      "predicted": "marker",
+      "candidates": 100
+    },
+    "matches": {
+      "index": 3144,
+      "confidence": 0.9337281584739685,
+      "predicted": "matches",
+      "candidates": 100
+    },
+    "megaphone": {
+      "index": 4738,
+      "confidence": 0.9996240139007568,
+      "predicted": "megaphone",
+      "candidates": 100
+    },
+    "mermaid": {
+      "index": 2200,
+      "confidence": 0.9944268465042114,
+      "predicted": "mermaid",
+      "candidates": 100
+    },
+    "microphone": {
+      "index": 5217,
+      "confidence": 0.9566817879676819,
+      "predicted": "microphone",
+      "candidates": 100
+    },
+    "microwave": {
+      "index": 1857,
+      "confidence": 0.9944862723350525,
+      "predicted": "microwave",
+      "candidates": 100
+    },
+    "monkey": {
+      "index": 4976,
+      "confidence": 0.9076027274131775,
+      "predicted": "monkey",
+      "candidates": 100
+    },
+    "moon": {
+      "index": 2284,
+      "confidence": 0.9864065051078796,
+      "predicted": "moon",
+      "candidates": 100
+    },
+    "mosquito": {
+      "index": 8573,
+      "confidence": 0.9276211857795715,
+      "predicted": "mosquito",
+      "candidates": 100
+    },
+    "motorbike": {
+      "index": 7142,
+      "confidence": 0.874935507774353,
+      "predicted": "motorbike",
+      "candidates": 100
+    },
+    "mountain": {
+      "index": 5549,
+      "confidence": 0.9912410378456116,
+      "predicted": "mountain",
+      "candidates": 100
+    },
+    "mouse": {
+      "index": 7621,
+      "confidence": 0.8281870484352112,
+      "predicted": "mouse",
+      "candidates": 100
+    },
+    "moustache": {
+      "index": 2220,
+      "confidence": 0.9987342953681946,
+      "predicted": "moustache",
+      "candidates": 100
+    },
+    "mouth": {
+      "index": 7300,
+      "confidence": 0.9989070892333984,
+      "predicted": "mouth",
+      "candidates": 100
+    },
+    "mug": {
+      "index": 7670,
+      "confidence": 0.7565072774887085,
+      "predicted": "mug",
+      "candidates": 100
+    },
+    "mushroom": {
+      "index": 9676,
+      "confidence": 0.9996659755706787,
+      "predicted": "mushroom",
+      "candidates": 100
+    },
+    "nail": {
+      "index": 809,
+      "confidence": 0.9960532188415527,
+      "predicted": "nail",
+      "candidates": 100
+    },
+    "necklace": {
+      "index": 5775,
+      "confidence": 0.9828894734382629,
+      "predicted": "necklace",
+      "candidates": 100
+    },
+    "nose": {
+      "index": 6581,
+      "confidence": 0.9947835803031921,
+      "predicted": "nose",
+      "candidates": 100
+    },
+    "ocean": {
+      "index": 2658,
+      "confidence": 0.9380385875701904,
+      "predicted": "ocean",
+      "candidates": 100
+    },
+    "octagon": {
+      "index": 6155,
+      "confidence": 0.9659968018531799,
+      "predicted": "octagon",
+      "candidates": 100
+    },
+    "octopus": {
+      "index": 4922,
+      "confidence": 0.9988709092140198,
+      "predicted": "octopus",
+      "candidates": 100
+    },
+    "onion": {
+      "index": 7339,
+      "confidence": 0.9995686411857605,
+      "predicted": "onion",
+      "candidates": 100
+    },
+    "oven": {
+      "index": 6333,
+      "confidence": 0.8569953441619873,
+      "predicted": "oven",
+      "candidates": 100
+    },
+    "owl": {
+      "index": 3336,
+      "confidence": 0.9894536733627319,
+      "predicted": "owl",
+      "candidates": 100
+    },
+    "paint can": {
+      "index": 6553,
+      "confidence": 0.8768765330314636,
+      "predicted": "paint can",
+      "candidates": 100
+    },
+    "paintbrush": {
+      "index": 6026,
+      "confidence": 0.999173104763031,
+      "predicted": "paintbrush",
+      "candidates": 100
+    },
+    "palm tree": {
+      "index": 3695,
+      "confidence": 0.9999948740005493,
+      "predicted": "palm tree",
+      "candidates": 100
+    },
+    "panda": {
+      "index": 6743,
+      "confidence": 0.9540303945541382,
+      "predicted": "panda",
+      "candidates": 100
+    },
+    "pants": {
+      "index": 3603,
+      "confidence": 0.998160183429718,
+      "predicted": "pants",
+      "candidates": 100
+    },
+    "paper clip": {
+      "index": 6490,
+      "confidence": 0.9901250600814819,
+      "predicted": "paper clip",
+      "candidates": 100
+    },
+    "parachute": {
+      "index": 9196,
+      "confidence": 0.999239444732666,
+      "predicted": "parachute",
+      "candidates": 100
+    },
+    "parrot": {
+      "index": 1096,
+      "confidence": 0.9711927175521851,
+      "predicted": "parrot",
+      "candidates": 100
+    },
+    "passport": {
+      "index": 8677,
+      "confidence": 0.7725915312767029,
+      "predicted": "passport",
+      "candidates": 100
+    },
+    "peanut": {
+      "index": 8415,
+      "confidence": 0.9978113770484924,
+      "predicted": "peanut",
+      "candidates": 100
+    },
+    "pear": {
+      "index": 2429,
+      "confidence": 0.9975357055664062,
+      "predicted": "pear",
+      "candidates": 100
+    },
+    "peas": {
+      "index": 7868,
+      "confidence": 0.9893079400062561,
+      "predicted": "peas",
+      "candidates": 100
+    },
+    "pencil": {
+      "index": 921,
+      "confidence": 0.7670210003852844,
+      "predicted": "pencil",
+      "candidates": 100
+    },
+    "penguin": {
+      "index": 3286,
+      "confidence": 0.9985846281051636,
+      "predicted": "penguin",
+      "candidates": 100
+    },
+    "piano": {
+      "index": 4681,
+      "confidence": 0.9169015884399414,
+      "predicted": "piano",
+      "candidates": 100
+    },
+    "pickup truck": {
+      "index": 7391,
+      "confidence": 0.9628608226776123,
+      "predicted": "pickup truck",
+      "candidates": 100
+    },
+    "picture frame": {
+      "index": 4788,
+      "confidence": 0.992071807384491,
+      "predicted": "picture frame",
+      "candidates": 100
+    },
+    "pig": {
+      "index": 6448,
+      "confidence": 0.9964739680290222,
+      "predicted": "pig",
+      "candidates": 100
+    },
+    "pillow": {
+      "index": 3096,
+      "confidence": 0.9476679563522339,
+      "predicted": "pillow",
+      "candidates": 100
+    },
+    "pineapple": {
+      "index": 4916,
+      "confidence": 0.9991598129272461,
+      "predicted": "pineapple",
+      "candidates": 100
+    },
+    "pizza": {
+      "index": 3658,
+      "confidence": 0.9911661744117737,
+      "predicted": "pizza",
+      "candidates": 100
+    },
+    "pliers": {
+      "index": 1822,
+      "confidence": 0.9875385761260986,
+      "predicted": "pliers",
+      "candidates": 100
+    },
+    "police car": {
+      "index": 9278,
+      "confidence": 0.9848108291625977,
+      "predicted": "police car",
+      "candidates": 100
+    },
+    "pond": {
+      "index": 89,
+      "confidence": 0.6669217944145203,
+      "predicted": "pond",
+      "candidates": 100
+    },
+    "pool": {
+      "index": 2182,
+      "confidence": 0.76896733045578,
+      "predicted": "pool",
+      "candidates": 100
+    },
+    "popsicle": {
+      "index": 1518,
+      "confidence": 0.9999563694000244,
+      "predicted": "popsicle",
+      "candidates": 100
+    },
+    "postcard": {
+      "index": 2882,
+      "confidence": 0.9844247102737427,
+      "predicted": "postcard",
+      "candidates": 100
+    },
+    "potato": {
+      "index": 1769,
+      "confidence": 0.8923012614250183,
+      "predicted": "potato",
+      "candidates": 100
+    },
+    "power outlet": {
+      "index": 2926,
+      "confidence": 0.9837855100631714,
+      "predicted": "power outlet",
+      "candidates": 100
+    },
+    "purse": {
+      "index": 1548,
+      "confidence": 0.9833084344863892,
+      "predicted": "purse",
+      "candidates": 100
+    },
+    "rabbit": {
+      "index": 1779,
+      "confidence": 0.9991662502288818,
+      "predicted": "rabbit",
+      "candidates": 100
+    },
+    "raccoon": {
+      "index": 6217,
+      "confidence": 0.585631787776947,
+      "predicted": "raccoon",
+      "candidates": 100
+    },
+    "radio": {
+      "index": 6314,
+      "confidence": 0.9876192808151245,
+      "predicted": "radio",
+      "candidates": 100
+    },
+    "rain": {
+      "index": 9277,
+      "confidence": 0.9996880292892456,
+      "predicted": "rain",
+      "candidates": 100
+    },
+    "rainbow": {
+      "index": 2181,
+      "confidence": 0.9988942742347717,
+      "predicted": "rainbow",
+      "candidates": 100
+    },
+    "rake": {
+      "index": 4867,
+      "confidence": 0.9898279905319214,
+      "predicted": "rake",
+      "candidates": 100
+    },
+    "remote control": {
+      "index": 7536,
+      "confidence": 0.9985274076461792,
+      "predicted": "remote control",
+      "candidates": 100
+    },
+    "rhinoceros": {
+      "index": 9944,
+      "confidence": 0.9686747193336487,
+      "predicted": "rhinoceros",
+      "candidates": 100
+    },
+    "rifle": {
+      "index": 4532,
+      "confidence": 0.9626079201698303,
+      "predicted": "rifle",
+      "candidates": 100
+    },
+    "river": {
+      "index": 7229,
+      "confidence": 0.8904597163200378,
+      "predicted": "river",
+      "candidates": 100
+    },
+    "roller coaster": {
+      "index": 1227,
+      "confidence": 0.9979817867279053,
+      "predicted": "roller coaster",
+      "candidates": 100
+    },
+    "rollerskates": {
+      "index": 2311,
+      "confidence": 0.9996894598007202,
+      "predicted": "rollerskates",
+      "candidates": 100
+    },
+    "sailboat": {
+      "index": 457,
+      "confidence": 0.9999715089797974,
+      "predicted": "sailboat",
+      "candidates": 100
+    },
+    "sandwich": {
+      "index": 5024,
+      "confidence": 0.9288290143013,
+      "predicted": "sandwich",
+      "candidates": 100
+    },
+    "saw": {
+      "index": 2425,
+      "confidence": 0.99677973985672,
+      "predicted": "saw",
+      "candidates": 100
+    },
+    "saxophone": {
+      "index": 4823,
+      "confidence": 0.9911484718322754,
+      "predicted": "saxophone",
+      "candidates": 100
+    },
+    "school bus": {
+      "index": 3428,
+      "confidence": 0.8512946963310242,
+      "predicted": "school bus",
+      "candidates": 100
+    },
+    "scissors": {
+      "index": 8631,
+      "confidence": 0.9989470839500427,
+      "predicted": "scissors",
+      "candidates": 100
+    },
+    "scorpion": {
+      "index": 5818,
+      "confidence": 0.9987200498580933,
+      "predicted": "scorpion",
+      "candidates": 100
+    },
+    "screwdriver": {
+      "index": 5100,
+      "confidence": 0.9612553119659424,
+      "predicted": "screwdriver",
+      "candidates": 100
+    },
+    "sea turtle": {
+      "index": 6596,
+      "confidence": 0.9975800514221191,
+      "predicted": "sea turtle",
+      "candidates": 100
+    },
+    "see saw": {
+      "index": 8339,
+      "confidence": 0.9998170733451843,
+      "predicted": "see saw",
+      "candidates": 100
+    },
+    "shark": {
+      "index": 1993,
+      "confidence": 0.9901883006095886,
+      "predicted": "shark",
+      "candidates": 100
+    },
+    "sheep": {
+      "index": 3472,
+      "confidence": 0.9999802112579346,
+      "predicted": "sheep",
+      "candidates": 100
+    },
+    "shoe": {
+      "index": 7965,
+      "confidence": 0.9959619641304016,
+      "predicted": "shoe",
+      "candidates": 100
+    },
+    "shorts": {
+      "index": 4685,
+      "confidence": 0.9648559093475342,
+      "predicted": "shorts",
+      "candidates": 100
+    },
+    "shovel": {
+      "index": 782,
+      "confidence": 0.9946678876876831,
+      "predicted": "shovel",
+      "candidates": 100
+    },
+    "sink": {
+      "index": 9445,
+      "confidence": 0.9939311742782593,
+      "predicted": "sink",
+      "candidates": 100
+    },
+    "skateboard": {
+      "index": 4273,
+      "confidence": 0.9995115995407104,
+      "predicted": "skateboard",
+      "candidates": 100
+    },
+    "skull": {
+      "index": 6599,
+      "confidence": 0.9999735355377197,
+      "predicted": "skull",
+      "candidates": 100
+    },
+    "skyscraper": {
+      "index": 6695,
+      "confidence": 0.9905102849006653,
+      "predicted": "skyscraper",
+      "candidates": 100
+    },
+    "sleeping bag": {
+      "index": 2107,
+      "confidence": 0.930436372756958,
+      "predicted": "sleeping bag",
+      "candidates": 100
+    },
+    "smiley face": {
+      "index": 1233,
+      "confidence": 0.9797108769416809,
+      "predicted": "smiley face",
+      "candidates": 100
+    },
+    "snail": {
+      "index": 4988,
+      "confidence": 0.9993299245834351,
+      "predicted": "snail",
+      "candidates": 100
+    },
+    "snake": {
+      "index": 3246,
+      "confidence": 0.9604495763778687,
+      "predicted": "snake",
+      "candidates": 100
+    },
+    "snorkel": {
+      "index": 9355,
+      "confidence": 0.9988583326339722,
+      "predicted": "snorkel",
+      "candidates": 100
+    },
+    "snowflake": {
+      "index": 6370,
+      "confidence": 0.9997478127479553,
+      "predicted": "snowflake",
+      "candidates": 100
+    },
+    "snowman": {
+      "index": 7503,
+      "confidence": 0.9999327659606934,
+      "predicted": "snowman",
+      "candidates": 100
+    },
+    "soccer ball": {
+      "index": 2599,
+      "confidence": 0.997952938079834,
+      "predicted": "soccer ball",
+      "candidates": 100
+    },
+    "sock": {
+      "index": 3276,
+      "confidence": 0.998145580291748,
+      "predicted": "sock",
+      "candidates": 100
+    },
+    "speedboat": {
+      "index": 2825,
+      "confidence": 0.7945664525032043,
+      "predicted": "speedboat",
+      "candidates": 100
+    },
+    "spider": {
+      "index": 2627,
+      "confidence": 0.997631311416626,
+      "predicted": "spider",
+      "candidates": 100
+    },
+    "spoon": {
+      "index": 9875,
+      "confidence": 0.9962329268455505,
+      "predicted": "spoon",
+      "candidates": 100
+    },
+    "spreadsheet": {
+      "index": 7612,
+      "confidence": 0.9686625599861145,
+      "predicted": "spreadsheet",
+      "candidates": 100
+    },
+    "square": {
+      "index": 9398,
+      "confidence": 0.9711170196533203,
+      "predicted": "square",
+      "candidates": 100
+    },
+    "squiggle": {
+      "index": 7607,
+      "confidence": 0.7684358954429626,
+      "predicted": "squiggle",
+      "candidates": 100
+    },
+    "squirrel": {
+      "index": 3636,
+      "confidence": 0.9935898780822754,
+      "predicted": "squirrel",
+      "candidates": 100
+    },
+    "stairs": {
+      "index": 7497,
+      "confidence": 0.9999797344207764,
+      "predicted": "stairs",
+      "candidates": 100
+    },
+    "star": {
+      "index": 6740,
+      "confidence": 0.9999488592147827,
+      "predicted": "star",
+      "candidates": 100
+    },
+    "steak": {
+      "index": 3116,
+      "confidence": 0.946469783782959,
+      "predicted": "steak",
+      "candidates": 100
+    },
+    "stereo": {
+      "index": 3013,
+      "confidence": 0.9833307862281799,
+      "predicted": "stereo",
+      "candidates": 100
+    },
+    "stethoscope": {
+      "index": 1462,
+      "confidence": 0.9997228980064392,
+      "predicted": "stethoscope",
+      "candidates": 100
+    },
+    "stitches": {
+      "index": 3187,
+      "confidence": 0.9999774694442749,
+      "predicted": "stitches",
+      "candidates": 100
+    },
+    "stop sign": {
+      "index": 2408,
+      "confidence": 0.9995306730270386,
+      "predicted": "stop sign",
+      "candidates": 100
+    },
+    "stove": {
+      "index": 119,
+      "confidence": 0.9948520064353943,
+      "predicted": "stove",
+      "candidates": 100
+    },
+    "strawberry": {
+      "index": 409,
+      "confidence": 0.9999603033065796,
+      "predicted": "strawberry",
+      "candidates": 100
+    },
+    "streetlight": {
+      "index": 1584,
+      "confidence": 0.9928930401802063,
+      "predicted": "streetlight",
+      "candidates": 100
+    },
+    "string bean": {
+      "index": 6669,
+      "confidence": 0.5413264632225037,
+      "predicted": "string bean",
+      "candidates": 100
+    },
+    "submarine": {
+      "index": 9371,
+      "confidence": 0.997718870639801,
+      "predicted": "submarine",
+      "candidates": 100
+    },
+    "suitcase": {
+      "index": 2896,
+      "confidence": 0.9929174184799194,
+      "predicted": "suitcase",
+      "candidates": 100
+    },
+    "sun": {
+      "index": 8636,
+      "confidence": 0.9994631409645081,
+      "predicted": "sun",
+      "candidates": 100
+    },
+    "swan": {
+      "index": 5423,
+      "confidence": 0.9893743395805359,
+      "predicted": "swan",
+      "candidates": 100
+    },
+    "sweater": {
+      "index": 6249,
+      "confidence": 0.96637362241745,
+      "predicted": "sweater",
+      "candidates": 100
+    },
+    "swing set": {
+      "index": 7726,
+      "confidence": 0.9994814991950989,
+      "predicted": "swing set",
+      "candidates": 100
+    },
+    "sword": {
+      "index": 1458,
+      "confidence": 0.9988415837287903,
+      "predicted": "sword",
+      "candidates": 100
+    },
+    "syringe": {
+      "index": 3605,
+      "confidence": 0.9855359196662903,
+      "predicted": "syringe",
+      "candidates": 100
+    },
+    "t-shirt": {
+      "index": 7179,
+      "confidence": 0.9942700862884521,
+      "predicted": "t-shirt",
+      "candidates": 100
+    },
+    "table": {
+      "index": 4932,
+      "confidence": 0.9824182391166687,
+      "predicted": "table",
+      "candidates": 100
+    },
+    "teapot": {
+      "index": 6893,
+      "confidence": 0.9997746348381042,
+      "predicted": "teapot",
+      "candidates": 100
+    },
+    "teddy-bear": {
+      "index": 9004,
+      "confidence": 0.9833940863609314,
+      "predicted": "teddy-bear",
+      "candidates": 100
+    },
+    "telephone": {
+      "index": 8634,
+      "confidence": 0.9876375198364258,
+      "predicted": "telephone",
+      "candidates": 100
+    },
+    "television": {
+      "index": 4691,
+      "confidence": 0.9998914003372192,
+      "predicted": "television",
+      "candidates": 100
+    },
+    "tennis racquet": {
+      "index": 3681,
+      "confidence": 0.9916595816612244,
+      "predicted": "tennis racquet",
+      "candidates": 100
+    },
+    "tent": {
+      "index": 613,
+      "confidence": 0.9992331266403198,
+      "predicted": "tent",
+      "candidates": 100
+    },
+    "tiger": {
+      "index": 478,
+      "confidence": 0.849776029586792,
+      "predicted": "tiger",
+      "candidates": 100
+    },
+    "toaster": {
+      "index": 8906,
+      "confidence": 0.9796702861785889,
+      "predicted": "toaster",
+      "candidates": 100
+    },
+    "toe": {
+      "index": 1558,
+      "confidence": 0.9884141683578491,
+      "predicted": "toe",
+      "candidates": 100
+    },
+    "toilet": {
+      "index": 3367,
+      "confidence": 0.9997074007987976,
+      "predicted": "toilet",
+      "candidates": 100
+    },
+    "tooth": {
+      "index": 7643,
+      "confidence": 0.9997215867042542,
+      "predicted": "tooth",
+      "candidates": 100
+    },
+    "toothbrush": {
+      "index": 5199,
+      "confidence": 0.9935089945793152,
+      "predicted": "toothbrush",
+      "candidates": 100
+    },
+    "toothpaste": {
+      "index": 4677,
+      "confidence": 0.8123934268951416,
+      "predicted": "toothpaste",
+      "candidates": 100
+    },
+    "tornado": {
+      "index": 2033,
+      "confidence": 0.8842169642448425,
+      "predicted": "tornado",
+      "candidates": 100
+    },
+    "tractor": {
+      "index": 6736,
+      "confidence": 0.9969272017478943,
+      "predicted": "tractor",
+      "candidates": 100
+    },
+    "traffic light": {
+      "index": 7431,
+      "confidence": 0.9978443384170532,
+      "predicted": "traffic light",
+      "candidates": 100
+    },
+    "train": {
+      "index": 4068,
+      "confidence": 0.9785418510437012,
+      "predicted": "train",
+      "candidates": 100
+    },
+    "tree": {
+      "index": 2300,
+      "confidence": 0.9984329342842102,
+      "predicted": "tree",
+      "candidates": 100
+    },
+    "triangle": {
+      "index": 765,
+      "confidence": 0.9855920076370239,
+      "predicted": "triangle",
+      "candidates": 100
+    },
+    "trombone": {
+      "index": 7303,
+      "confidence": 0.6231719851493835,
+      "predicted": "trombone",
+      "candidates": 100
+    },
+    "truck": {
+      "index": 8351,
+      "confidence": 0.7642467617988586,
+      "predicted": "truck",
+      "candidates": 100
+    },
+    "trumpet": {
+      "index": 847,
+      "confidence": 0.9454318881034851,
+      "predicted": "trumpet",
+      "candidates": 100
+    },
+    "umbrella": {
+      "index": 8449,
+      "confidence": 0.9998055100440979,
+      "predicted": "umbrella",
+      "candidates": 100
+    },
+    "underwear": {
+      "index": 4656,
+      "confidence": 0.9976536631584167,
+      "predicted": "underwear",
+      "candidates": 100
+    },
+    "van": {
+      "index": 2327,
+      "confidence": 0.8552595376968384,
+      "predicted": "van",
+      "candidates": 100
+    },
+    "vase": {
+      "index": 1145,
+      "confidence": 0.9975378513336182,
+      "predicted": "vase",
+      "candidates": 100
+    },
+    "violin": {
+      "index": 1256,
+      "confidence": 0.9608662128448486,
+      "predicted": "violin",
+      "candidates": 100
+    },
+    "washing machine": {
+      "index": 9347,
+      "confidence": 0.9928905963897705,
+      "predicted": "washing machine",
+      "candidates": 100
+    },
+    "watermelon": {
+      "index": 7277,
+      "confidence": 0.983869731426239,
+      "predicted": "watermelon",
+      "candidates": 100
+    },
+    "waterslide": {
+      "index": 8522,
+      "confidence": 0.9960450530052185,
+      "predicted": "waterslide",
+      "candidates": 100
+    },
+    "whale": {
+      "index": 3419,
+      "confidence": 0.9761247038841248,
+      "predicted": "whale",
+      "candidates": 100
+    },
+    "wheel": {
+      "index": 4333,
+      "confidence": 0.9442656636238098,
+      "predicted": "wheel",
+      "candidates": 100
+    },
+    "windmill": {
+      "index": 4685,
+      "confidence": 0.9979255199432373,
+      "predicted": "windmill",
+      "candidates": 100
+    },
+    "wine bottle": {
+      "index": 3260,
+      "confidence": 0.9997425675392151,
+      "predicted": "wine bottle",
+      "candidates": 100
+    },
+    "wine glass": {
+      "index": 5858,
+      "confidence": 0.9998841285705566,
+      "predicted": "wine glass",
+      "candidates": 100
+    },
+    "wristwatch": {
+      "index": 499,
+      "confidence": 0.9992687106132507,
+      "predicted": "wristwatch",
+      "candidates": 100
+    },
+    "yoga": {
+      "index": 3685,
+      "confidence": 0.9853612780570984,
+      "predicted": "yoga",
+      "candidates": 100
+    },
+    "zebra": {
+      "index": 568,
+      "confidence": 0.9288559556007385,
+      "predicted": "zebra",
+      "candidates": 100
+    },
+    "zigzag": {
+      "index": 7311,
+      "confidence": 0.9977839589118958,
+      "predicted": "zigzag",
+      "candidates": 100
+    }
+  }
+}

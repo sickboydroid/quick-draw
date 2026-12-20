@@ -80,19 +80,22 @@ def export_model(model_path, labels_path, output_dir):
     (output_dir / "model.json").write_text(json.dumps(metadata, indent=2) + "\n")
 
 
-def export_saved_models(saved_models, output_dir):
-    """Generate the model list, browser weights and a page for each checkpoint."""
+def export_saved_models(saved_models, output_dir, excluded=()):
+    """Generate browser data and the model selector catalog."""
     saved_models = Path(saved_models)
     output_dir = Path(output_dir)
-    template = (output_dir / "index.html").read_text()
     default = saved_models / "best_200.keras"
     if not default.is_file():
         raise FileNotFoundError(f"Missing default checkpoint: {default}")
 
     checkpoints = sorted(
         path for path in saved_models.glob("*.keras")
-        if not path.name.startswith("latest_") and not path.name.endswith(".tmp.keras")
+        if not path.name.startswith("latest_")
+        and not path.name.endswith(".tmp.keras")
+        and path.name not in excluded
     )
+    if default not in checkpoints:
+        raise ValueError("The default checkpoint cannot be excluded")
     checkpoints.remove(default)
     checkpoints.insert(0, default)
     entries = []
@@ -110,14 +113,12 @@ def export_saved_models(saved_models, output_dir):
             raise ValueError("The default checkpoint must have 200 categories")
         used_ids.add(model_id)
 
-        directory = output_dir / model_id
+        directory = output_dir / "models" / model_id
         export_model(checkpoint, labels_path, directory)
-        page = template.replace("<head>", '<head>\n  <base href="../">', 1)
-        page = page.replace('data-model="200"', f'data-model="{model_id}"', 1)
-        (directory / "index.html").write_text(page)
-        entries.append({"id": model_id, "name": name})
-        print(f"Exported {checkpoint.name} -> {directory.name}/")
+        entries.append({"id": model_id, "name": name, "count": count, "labels": labels})
+        print(f"Exported {checkpoint.name} -> models/{model_id}/")
 
+    entries.sort(key=lambda entry: entry["count"])
     (output_dir / "models.json").write_text(json.dumps(entries, indent=2) + "\n")
 
 
@@ -127,6 +128,7 @@ if __name__ == "__main__":
     parser.add_argument("--model", type=Path)
     parser.add_argument("--labels", type=Path)
     parser.add_argument("--output", type=Path, default=root)
+    parser.add_argument("--exclude", action="append", default=[], help="Skip a checkpoint filename when exporting the model list")
     args = parser.parse_args()
     if args.model:
         labels = args.labels or args.model.with_suffix(".labels.json")
@@ -134,4 +136,4 @@ if __name__ == "__main__":
     elif args.labels:
         parser.error("--labels requires --model")
     else:
-        export_saved_models(root.parent / "saved_models", args.output)
+        export_saved_models(root.parent / "saved_models", args.output, args.exclude)

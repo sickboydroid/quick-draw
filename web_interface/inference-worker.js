@@ -48,7 +48,7 @@ async function readWeights(response, expectedBytes) {
 
 async function loadModel() {
   const modelId = new URL(self.location.href).searchParams.get('model') || '200';
-  const directory = new URL(encodeURIComponent(modelId) + '/', self.location.href);
+  const directory = new URL('models/' + encodeURIComponent(modelId) + '/', self.location.href);
   const [metadataResponse, weightsResponse] = await Promise.all([
     fetch(new URL('model.json', directory), {cache: 'no-cache'}),
     fetch(new URL('weights.bin', directory), {cache: 'no-cache'})
