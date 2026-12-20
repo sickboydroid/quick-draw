@@ -48,11 +48,13 @@ python download/download_data.py --classes apple butterfly tree --limit 5000
 
 The script writes one `.npy` file per category to `Data/`. See [the data format](download/README.md) and [all available categories](download/categories.txt).
 
-Open `train_cnn.ipynb` for CNN training and evaluation. The notebook streams new batches of drawings from the memory-mapped files, keeps class IDs fixed, and saves its best and latest checkpoints with their label mappings. It can also be run using `ipython train_cnn.ipynb` from the project directory. The original dense model experiment remains in `train_dense.ipynb`. The `guess_me_convo_saved.ipynb` notebook resumes training from the included best checkpoint. Open `evaluate_categories.ipynb` to evaluate 500 randomly sampled drawings per category. It ranks accuracy and false-positive counts, reports each category’s share of all mistakes, and highlights overlap between the 100 lowest-accuracy categories and the 100 most frequent false-positive categories.
+Open `train_cnn.ipynb` for staged CNN training and evaluation. Set `resume_from` and the starting batch to continue from a checkpoint. The original dense experiment is in `train_dense.ipynb`.
 
-For the reduced 200-category experiment, `categories_200.json` lists the retained and excluded categories. Open `guess_me_200.ipynb` to train the same CNN with groups of 100 categories, at most 15 epochs per stage, and best-checkpoint saving to `saved_models/best_200.keras`.
+`evaluate_categories.ipynb` samples 500 drawings per category and reports per-category accuracy, false positives, and the overlap between the weakest and most frequently confused categories. `visualize_weights.ipynb` displays convolution kernels, weight distributions, and classifier weights.
 
-Open `visualize_weights.ipynb` to inspect convolution kernels, weight distributions, and classifier weights in the saved CNN checkpoints.
+`guess_me_200.ipynb` trains the reduced CNN using the selection in `categories_200.json`. It processes groups of 100 categories for up to 15 epochs per stage and saves best and latest checkpoints so training can resume.
+
+See [saved model details](saved_models/README.md) for architectures, checkpoints, and label mappings.
 
 To export a newly trained CNN to the browser demo:
 
@@ -64,17 +66,42 @@ python web_interface/export_model.py --model saved_models/model_345_best.keras -
 
 ```text
 quick-draw/
-├── train_cnn.ipynb   # CNN training and evaluation
-├── train_dense.ipynb         # Original dense classifier
-├── evaluate_categories.ipynb # Evaluate each category
-├── categories_200.json    # Retained and excluded categories
-├── guess_me_200.ipynb     # Train the 200-category CNN
-├── visualize_weights.ipynb # Visualize saved CNN weights
-├── saved_models/          # Best Keras checkpoint and labels
-├── download/              # Dataset downloader and category list
-├── web_interface/         # Browser demo, weights and model exporter
-├── requirements.txt      # Dataset and notebook dependencies
-└── assets/                # Demo recording
+├── README.md                  # Project guide and setup instructions
+├── .gitignore                 # Excludes local data and generated files
+├── requirements.txt           # Python dependencies
+├── train_dense.ipynb          # Original dense classifier experiment
+├── train_cnn.ipynb            # CNN training, resume and evaluation
+├── guess_me_200.ipynb         # Train and resume the 200-category CNN
+├── categories_200.json        # Retained and excluded categories
+├── evaluate_categories.ipynb  # Accuracy and false positives by category
+├── visualize_weights.ipynb    # Inspect trained CNN weights
+├── .github/workflows/pages.yml # Deploy the browser demo to GitHub Pages
+├── saved_models/
+│   └── README.md              # Model architectures, checkpoints and labels
+├── download/
+│   ├── README.md              # Download instructions and data format
+│   ├── categories.txt         # All available Quick, Draw! categories
+│   └── download_data.py       # Download and rasterize original strokes
+├── assets/
+│   └── demo.gif               # Recording of the drawing demo
+└── web_interface/
+    ├── index.html             # Canvas and prediction layout
+    ├── style.css              # Browser interface styling
+    ├── script.js              # Drawing, preprocessing and UI updates
+    ├── inference-worker.js    # Runs CNN inference in a worker
+    ├── model.js               # Worker communication and prediction API
+    ├── model.json             # Exported architecture and category mapping
+    ├── weights.bin            # Exported CNN parameters
+    ├── export_model.py        # Convert a Keras checkpoint for the browser
+    └── vendor/
+        ├── README.md          # TensorFlow.js version and attribution
+        ├── LICENSE            # TensorFlow.js license
+        ├── tf-core.min.js     # TensorFlow.js inference runtime
+        ├── tf-backend-cpu.min.js # CPU inference backend
+        ├── tf-backend-wasm.min.js # WebAssembly inference backend
+        ├── tfjs-backend-wasm.wasm # WebAssembly runtime
+        ├── tfjs-backend-wasm-simd.wasm # SIMD runtime
+        └── tfjs-backend-wasm-threaded-simd.wasm # Threaded SIMD runtime
 ```
 
 Data source and attribution: [Google Creative Lab — Quick, Draw! Dataset](https://github.com/googlecreativelab/quickdraw-dataset).
