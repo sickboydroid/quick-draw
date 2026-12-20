@@ -98,8 +98,9 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .model-links button:disabled:not([aria-pressed="true"]) { opacity: .7; }
 
 .workspace {
+  --canvas-limit: min(700px, max(220px, calc(100vh - 225px)));
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+  grid-template-columns: minmax(0, min(57%, calc(100% - 316px), calc(var(--canvas-limit) + 14px))) minmax(300px, 1fr);
   gap: 16px;
   align-items: start;
 }
@@ -114,13 +115,12 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   padding: 16px;
 }
 
-.drawing-panel { padding: 9px; }
+.drawing-panel { padding: 6px; }
 
 .canvas-frame {
   position: relative;
   width: 100%;
-  max-width: min(700px, max(220px, calc(100vh - 225px)));
-  max-width: min(700px, max(220px, calc(100dvh - 225px)));
+  max-width: var(--canvas-limit);
   aspect-ratio: 1;
   margin: 0 auto;
   border: 1px solid #383733;
@@ -151,8 +151,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   align-items: center;
   gap: 7px;
   margin: 0 auto 8px;
-  max-width: min(700px, max(220px, calc(100vh - 225px)));
-  max-width: min(700px, max(220px, calc(100dvh - 225px)));
+  max-width: var(--canvas-limit);
 }
 
 .tool {
