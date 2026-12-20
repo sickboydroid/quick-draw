@@ -1,7 +1,9 @@
 // Manage the browser's local inference worker. Only one prediction is in flight.
-export function loadModel(onProgress = () => {}) {
+export function loadModel(modelId = '200', onProgress = () => {}) {
   return new Promise((resolve, reject) => {
-    const worker = new Worker(new URL('inference-worker.js?v=5', import.meta.url));
+    const workerURL = new URL('inference-worker.js?v=6', import.meta.url);
+    workerURL.searchParams.set('model', modelId);
+    const worker = new Worker(workerURL);
     let pending = null;
     let failure = null;
     let ready = false;

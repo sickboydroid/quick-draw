@@ -91,3 +91,10 @@ body { user-select: none; -webkit-user-select: none; }
   .clear { margin-left: 0; }
 }
 @media(prefers-reduced-motion: reduce) { .bar { transition: none; } .class-track { animation: none; } .class-window { overflow-x: auto; mask-image: none; } .class-strip + .class-strip { display: none; } }
+
+.model-links { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+.model-links:empty { display: none; }
+.model-links a { font-size: 13px; padding: 7px 12px; color: var(--muted); border: 1px solid var(--border); border-radius: 6px; text-decoration: none; }
+.model-links a:hover { color: var(--ink); }
+.model-links a[aria-current="page"] { background: #342c23; color: #f0d8b9; border-color: #a67b4b; }
+.model-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

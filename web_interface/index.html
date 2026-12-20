@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Draw a sketch and see a neural network classify it in your browser.">
   <title>Guess my drawing</title>
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
-<body>
+<body data-model="200">
 <main class="drawing-app">
   <header class="app-header">
     <h1>Guess my drawing<span>.</span></h1>
     <a class="source-link" href="https://github.com/sickboydroid/quick-draw" target="_blank" rel="noopener">Source code ↗</a>
   </header>
+  <nav class="model-links" aria-label="Choose a model"></nav>
   <div class="workspace">
     <section class="drawing-panel" aria-label="Drawing pad">
       <div class="tools">
@@ -55,6 +56,6 @@
     </section>
   </div>
 </main>
-<script type="module" src="script.js?v=6"></script>
+<script type="module" src="script.js?v=7"></script>
 </body>
 </html>

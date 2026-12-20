@@ -1,4 +1,4 @@
-import { loadModel } from './model.js?v=5';
+import { loadModel } from './model.js?v=6';
 
 const element = document.querySelector('.drawing-app');
 const loading = element.querySelector('.model-loading');
@@ -6,9 +6,25 @@ const loadingMessage = element.querySelector('.loading-message');
 const loadingProgress = element.querySelector('.loading-progress');
 const loadingPercent = element.querySelector('.loading-percent');
 const emptyPrediction = element.querySelector('.empty-prediction');
+const modelId = document.body.dataset.model;
+const modelLinks = element.querySelector('.model-links');
+
+async function showModelLinks() {
+  const response = await fetch('models.json', {cache: 'no-cache'});
+  if (!response.ok) throw new Error('Unable to fetch the model list');
+  for (const entry of await response.json()) {
+    const link = document.createElement('a');
+    link.href = entry.id === '200' ? './' : entry.id + '/';
+    link.textContent = entry.name;
+    if (entry.id === modelId) link.setAttribute('aria-current', 'page');
+    modelLinks.append(link);
+  }
+}
+showModelLinks().catch(console.error);
+
 let model;
 try {
-  model = await loadModel(fraction => {
+  model = await loadModel(modelId, fraction => {
     if (!loading) return;
     const percent = Math.floor(fraction * 100);
     loadingProgress.value = percent;

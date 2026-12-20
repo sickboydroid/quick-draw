@@ -80,11 +80,58 @@ def export_model(model_path, labels_path, output_dir):
     (output_dir / "model.json").write_text(json.dumps(metadata, indent=2) + "\n")
 
 
+def export_saved_models(saved_models, output_dir):
+    """Generate the model list, browser weights and a page for each checkpoint."""
+    saved_models = Path(saved_models)
+    output_dir = Path(output_dir)
+    template = (output_dir / "index.html").read_text()
+    default = saved_models / "best_200.keras"
+    if not default.is_file():
+        raise FileNotFoundError(f"Missing default checkpoint: {default}")
+
+    checkpoints = sorted(
+        path for path in saved_models.glob("*.keras")
+        if not path.name.startswith("latest_") and not path.name.endswith(".tmp.keras")
+    )
+    checkpoints.remove(default)
+    checkpoints.insert(0, default)
+    entries = []
+    used_ids = set()
+    for checkpoint in checkpoints:
+        labels_path = checkpoint.with_suffix(".labels.json")
+        labels = json.loads(labels_path.read_text())
+        count = len(labels)
+        model_id = str(count)
+        name = f"{count} categories"
+        if model_id in used_ids:
+            model_id = f"{model_id}-{checkpoint.stem}"
+            name += f" ({checkpoint.stem})"
+        if checkpoint == default and model_id != "200":
+            raise ValueError("The default checkpoint must have 200 categories")
+        used_ids.add(model_id)
+
+        directory = output_dir / model_id
+        export_model(checkpoint, labels_path, directory)
+        page = template.replace("<head>", '<head>\n  <base href="../">', 1)
+        page = page.replace('data-model="200"', f'data-model="{model_id}"', 1)
+        (directory / "index.html").write_text(page)
+        entries.append({"id": model_id, "name": name})
+        print(f"Exported {checkpoint.name} -> {directory.name}/")
+
+    (output_dir / "models.json").write_text(json.dumps(entries, indent=2) + "\n")
+
+
 if __name__ == "__main__":
     root = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", type=Path, required=True)
-    parser.add_argument("--labels", type=Path, required=True)
+    parser.add_argument("--model", type=Path)
+    parser.add_argument("--labels", type=Path)
     parser.add_argument("--output", type=Path, default=root)
     args = parser.parse_args()
-    export_model(args.model, args.labels, args.output)
+    if args.model:
+        labels = args.labels or args.model.with_suffix(".labels.json")
+        export_model(args.model, labels, args.output)
+    elif args.labels:
+        parser.error("--labels requires --model")
+    else:
+        export_saved_models(root.parent / "saved_models", args.output)

@@ -4,9 +4,15 @@ __pycache__/
 .venv/
 .vscode/
 Data/
-model_*.keras
-model_*.labels.json
+
+# Publish trained models and their category mappings.
 saved_models/*
 !saved_models/README.md
-!saved_models/model_345_best.keras
-!saved_models/model_345_best.labels.json
+!saved_models/*.keras
+!saved_models/*.labels.json
+saved_models/latest_*
+saved_models/*.tmp.keras
+
+# Browser assets generated from the checkpoints.
+web_interface/[0-9]*/
+web_interface/models.json
