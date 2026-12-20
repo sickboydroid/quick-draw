@@ -48,7 +48,7 @@ python download/download_data.py --classes apple butterfly tree --limit 5000
 
 The script writes one `.npy` file per category to `Data/`. See [the data format](download/README.md) and [all available categories](download/categories.txt).
 
-Open `guess_me_convo.ipynb` for CNN training and evaluation. The notebook streams new batches of drawings from the memory-mapped files, keeps class IDs fixed, and saves its best and latest checkpoints with their label mappings. It can also be run using `ipython guess_me_convo.ipynb` from the project directory. The original dense model experiment remains in `guess_me.ipynb`. The `guess_me_convo_saved.ipynb` notebook resumes training from the included best checkpoint. Open `category_accuracy.ipynb` to measure and rank accuracy on 500 randomly sampled drawings per category.
+Open `guess_me_convo.ipynb` for CNN training and evaluation. The notebook streams new batches of drawings from the memory-mapped files, keeps class IDs fixed, and saves its best and latest checkpoints with their label mappings. It can also be run using `ipython guess_me_convo.ipynb` from the project directory. The original dense model experiment remains in `guess_me.ipynb`. The `guess_me_convo_saved.ipynb` notebook resumes training from the included best checkpoint. Open `category_accuracy.ipynb` to evaluate 500 randomly sampled drawings per category. It ranks accuracy and false-positive counts, reports each category’s share of all mistakes, and highlights overlap between the 100 lowest-accuracy categories and the 100 most frequent false-positive categories.
 
 To export a newly trained CNN to the browser demo:
 
