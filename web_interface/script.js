@@ -11,7 +11,6 @@ const modelLinks = element.querySelector('.model-links');
 const modelCatalog = new Map();
 const compactLayout = matchMedia('(max-width: 760px), (max-height: 500px) and (pointer: coarse)');
 const touchPointer = matchMedia('(pointer: coarse)');
-const shortPortrait = matchMedia('(max-width: 760px) and (max-height: 680px) and (orientation: portrait)');
 let selectedModelId = defaultModelId;
 let loadingModel = false;
 let model = null;
@@ -83,7 +82,7 @@ function showCategories() {
     const j = Math.floor(Math.random() * (i + 1));
     [vocabulary[i], vocabulary[j]] = [vocabulary[j], vocabulary[i]];
   }
-  const rowCount = shortPortrait.matches ? 1 : compactLayout.matches ? 2 : classTracks.length;
+  const rowCount = classTracks.length;
   for (const [index, track] of classTracks.entries()) {
     track.parentElement.hidden = index >= rowCount;
     track.replaceChildren();
@@ -126,12 +125,8 @@ new ResizeObserver(([entry]) => {
     layoutCategoryRows();
   }
 }).observe(classWindow);
-compactLayout.addEventListener('change', () => {
-  setDefaultBrushSize();
-  showCategories();
-});
+compactLayout.addEventListener('change', setDefaultBrushSize);
 touchPointer.addEventListener('change', setDefaultBrushSize);
-shortPortrait.addEventListener('change', showCategories);
 
 const rows = Array.from({length: 5}, () => {
   const row = document.createElement('div');
@@ -205,7 +200,7 @@ function stroke(a, b) {
 }
 
 canvas.addEventListener('pointerdown', event => {
-  if (pointer !== null || event.button !== 0) return;
+  if (!model || pointer !== null || event.button !== 0) return;
   event.preventDefault();
   pointer = event.pointerId;
   canvas.setPointerCapture(pointer);
@@ -353,6 +348,8 @@ async function switchModel(modelId) {
   showScores(null);
   status.textContent = '';
 
+  for (const control of [brush, eraser, size, clear]) control.disabled = true;
+  hint.hidden = true;
   loading.hidden = false;
   loadingMessage.textContent = 'Loading model…';
   loadingProgress.removeAttribute('value');
@@ -375,6 +372,7 @@ async function switchModel(modelId) {
     reducedCtx.imageSmoothingQuality = 'high';
 
     loading.hidden = true;
+    for (const control of [brush, eraser, size, clear]) control.disabled = false;
     emptyPrediction.textContent = 'Predictions appear here.';
     revision++;
     schedule(true);
@@ -390,6 +388,5 @@ async function switchModel(modelId) {
   }
 }
 
-for (const control of [brush, eraser, size, clear]) control.disabled = false;
 showModelOptions().catch(console.error);
 switchModel(defaultModelId);

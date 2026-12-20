@@ -40,7 +40,7 @@ python web_interface/export_model.py
 python -m http.server 8000 --directory web_interface
 ```
 
-Open [localhost:8000](http://localhost:8000). The model selector starts with the 200-category checkpoint and loads other models only when selected. You can begin drawing while the selected model loads. The four model options are listed by category count.
+Open [localhost:8000](http://localhost:8000). The model selector starts with the 200-category checkpoint and loads other models only when selected. The four model options are listed by category count.
 
 Open the category gallery to browse example drawings for all 345 categories. Generate the gallery images from the dataset with `python web_interface/generate_examples.py`. Each category uses the most confidently recognized drawing from a seeded sample of the full dataset.
 
