@@ -66,7 +66,6 @@ python web_interface/export_model.py --model saved_models/model_345_best.keras -
 quick-draw/
 ├── train_cnn.ipynb   # CNN training and evaluation
 ├── train_dense.ipynb         # Original dense classifier
-├── guess_me_convo_saved.ipynb # Resume CNN training
 ├── evaluate_categories.ipynb # Evaluate each category
 ├── categories_200.json    # Retained and excluded categories
 ├── guess_me_200.ipynb     # Train the 200-category CNN
