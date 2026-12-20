@@ -48,8 +48,8 @@ async function readWeights(response, expectedBytes) {
 
 async function loadModel() {
   const [metadataResponse, weightsResponse] = await Promise.all([
-    fetch('model.json?v=3'),
-    fetch('weights.bin?v=3')
+    fetch('model.json?v=4'),
+    fetch('weights.bin?v=4')
   ]);
   if (!metadataResponse.ok || !weightsResponse.ok) throw new Error('Unable to fetch model files');
   const metadata = await metadataResponse.json();

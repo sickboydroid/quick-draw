@@ -1,4 +1,4 @@
-import { loadModel } from './model.js?v=3';
+import { loadModel } from './model.js?v=4';
 
 const element = document.querySelector('.drawing-app');
 const loading = element.querySelector('.model-loading');
@@ -42,31 +42,23 @@ const side = model.side;
 if (classTracks.length && classCount) {
   classCount.textContent = `${classes.length} categories`;
 
-  // Cycle through the vocabulary in short, continuously scrolling groups.
+  // Shuffle once and give each row a different part of the vocabulary.
   const vocabulary = [...classes];
   for (let i = vocabulary.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [vocabulary[i], vocabulary[j]] = [vocabulary[j], vocabulary[i]];
   }
-  let wordIndex = 0;
-  function showNextWords(track) {
-    const words = Array.from({ length: Math.min(18, classes.length) }, () => {
-      const word = vocabulary[wordIndex % vocabulary.length];
-      wordIndex++;
-      return word;
-    });
+  for (const [index, track] of classTracks.entries()) {
     const strip = document.createElement('div');
     strip.className = 'class-strip';
-    for (const word of words) {
+    for (const word of vocabulary.filter((_, i) => i % classTracks.length === index)) {
       const item = document.createElement('span');
       item.textContent = word;
       strip.append(item);
     }
-    track.replaceChildren(strip, strip.cloneNode(true));
-  }
-  for (const track of classTracks) {
-    showNextWords(track);
-    track.addEventListener('animationiteration', () => showNextWords(track));
+    track.append(strip, strip.cloneNode(true));
+    // Keep the speed consistent regardless of label lengths or screen width.
+    track.style.animationDuration = `${strip.getBoundingClientRect().width / 22}s`;
   }
 }
 

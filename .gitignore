@@ -6,4 +6,6 @@ __pycache__/
 Data/
 model_*.keras
 model_*.labels.json
-saved_models/
+saved_models/*
+!saved_models/model_345_best.keras
+!saved_models/model_345_best.labels.json

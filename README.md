@@ -13,7 +13,7 @@ I built this while learning neural networks with TensorFlow. I started with a de
 - Drawings are cropped, centered, resized to 64 × 64 grayscale images, and normalized before inference.
 - The CNN uses four convolutional layers (32, 64, 128, and 128 filters), each followed by max pooling, then a 256-unit dense layer and 345 output logits. Softmax converts the logits into probabilities.
 - The included training notebook uses Adam, sparse categorical cross-entropy, dropout and staged training with fixed validation and test sets.
-- The browser demo runs the exported `model_345_2.keras` checkpoint in a dedicated worker using TensorFlow.js and WebAssembly, with a JavaScript CPU fallback. Inference takes place on the user's device.
+- The browser demo runs the exported `model_345_best.keras` checkpoint in a dedicated worker using TensorFlow.js and WebAssembly, with a JavaScript CPU fallback. Inference takes place on the user's device.
 
 ## Getting started
 
@@ -48,12 +48,12 @@ python download/download_data.py --classes apple butterfly tree --limit 5000
 
 The script writes one `.npy` file per category to `Data/`. See [the data format](download/README.md) and [all available categories](download/categories.txt).
 
-Open `guess_me_convo.ipynb` for CNN training and evaluation. The notebook streams new batches of drawings from the memory-mapped files, keeps class IDs fixed, and saves its best and latest checkpoints with their label mappings. It can also be run using `ipython guess_me_convo.ipynb` from the project directory. The original dense model experiment remains in `guess_me.ipynb`.
+Open `guess_me_convo.ipynb` for CNN training and evaluation. The notebook streams new batches of drawings from the memory-mapped files, keeps class IDs fixed, and saves its best and latest checkpoints with their label mappings. It can also be run using `ipython guess_me_convo.ipynb` from the project directory. The original dense model experiment remains in `guess_me.ipynb`. The `guess_me_convo_saved.ipynb` notebook resumes training from the included best checkpoint.
 
 To export a newly trained CNN to the browser demo:
 
 ```bash
-python web_interface/export_model.py --model model_345_best.keras --labels model_345_best.labels.json
+python web_interface/export_model.py --model saved_models/model_345_best.keras --labels saved_models/model_345_best.labels.json
 ```
 
 ## Project structure
@@ -62,6 +62,8 @@ python web_interface/export_model.py --model model_345_best.keras --labels model
 quick-draw/
 ├── guess_me_convo.ipynb   # CNN training and evaluation
 ├── guess_me.ipynb         # Original dense classifier
+├── guess_me_convo_saved.ipynb # Resume CNN training
+├── saved_models/          # Best Keras checkpoint and labels
 ├── download/              # Dataset downloader and category list
 ├── web_interface/         # Browser demo, weights and model exporter
 ├── requirements.txt      # Dataset and notebook dependencies
