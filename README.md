@@ -48,11 +48,11 @@ python download/download_data.py --classes apple butterfly tree --limit 5000
 
 The script writes one `.npy` file per category to `Data/`. See [the data format](download/README.md) and [all available categories](download/categories.txt).
 
-Open `guess_me_convo.ipynb` for CNN training and evaluation. The notebook streams new batches of drawings from the memory-mapped files, keeps class IDs fixed, and saves its best and latest checkpoints with their label mappings. It can also be run using `ipython guess_me_convo.ipynb` from the project directory. The original dense model experiment remains in `guess_me.ipynb`. The `guess_me_convo_saved.ipynb` notebook resumes training from the included best checkpoint. Open `category_accuracy.ipynb` to evaluate 500 randomly sampled drawings per category. It ranks accuracy and false-positive counts, reports each category’s share of all mistakes, and highlights overlap between the 100 lowest-accuracy categories and the 100 most frequent false-positive categories.
+Open `train_cnn.ipynb` for CNN training and evaluation. The notebook streams new batches of drawings from the memory-mapped files, keeps class IDs fixed, and saves its best and latest checkpoints with their label mappings. It can also be run using `ipython train_cnn.ipynb` from the project directory. The original dense model experiment remains in `train_dense.ipynb`. The `guess_me_convo_saved.ipynb` notebook resumes training from the included best checkpoint. Open `evaluate_categories.ipynb` to evaluate 500 randomly sampled drawings per category. It ranks accuracy and false-positive counts, reports each category’s share of all mistakes, and highlights overlap between the 100 lowest-accuracy categories and the 100 most frequent false-positive categories.
 
 For the reduced 200-category experiment, `categories_200.json` lists the retained and excluded categories. Open `guess_me_200.ipynb` to train the same CNN with groups of 100 categories, at most 15 epochs per stage, and best-checkpoint saving to `saved_models/best_200.keras`.
 
-Open `weights_visualize.ipynb` to inspect convolution kernels, weight distributions, and classifier weights in the saved CNN checkpoints.
+Open `visualize_weights.ipynb` to inspect convolution kernels, weight distributions, and classifier weights in the saved CNN checkpoints.
 
 To export a newly trained CNN to the browser demo:
 
@@ -64,13 +64,13 @@ python web_interface/export_model.py --model saved_models/model_345_best.keras -
 
 ```text
 quick-draw/
-├── guess_me_convo.ipynb   # CNN training and evaluation
-├── guess_me.ipynb         # Original dense classifier
+├── train_cnn.ipynb   # CNN training and evaluation
+├── train_dense.ipynb         # Original dense classifier
 ├── guess_me_convo_saved.ipynb # Resume CNN training
-├── category_accuracy.ipynb # Evaluate each category
+├── evaluate_categories.ipynb # Evaluate each category
 ├── categories_200.json    # Retained and excluded categories
 ├── guess_me_200.ipynb     # Train the 200-category CNN
-├── weights_visualize.ipynb # Visualize saved CNN weights
+├── visualize_weights.ipynb # Visualize saved CNN weights
 ├── saved_models/          # Best Keras checkpoint and labels
 ├── download/              # Dataset downloader and category list
 ├── web_interface/         # Browser demo, weights and model exporter
