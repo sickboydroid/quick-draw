@@ -2,18 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#151514">
   <meta name="description" content="Draw a sketch and see a neural network classify it in your browser.">
   <title>Guess my drawing</title>
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="modulepreload" href="model.js?v=8">
 </head>
 <body data-model="200">
 <main class="drawing-app">
   <header class="app-header">
     <h1>Guess my drawing<span>.</span></h1>
     <nav class="header-links" aria-label="Main navigation">
-      <a class="gallery-link" href="categories/">Browse categories</a>
-      <a class="source-link" href="https://github.com/sickboydroid/quick-draw" target="_blank" rel="noopener">Source code ↗</a>
+      <a class="gallery-link" href="categories/"><span class="wide-label">Browse categories</span><span class="compact-label">Gallery</span></a>
+      <a class="source-link" href="https://github.com/sickboydroid/quick-draw" target="_blank" rel="noopener"><span class="wide-label">Source code ↗</span><span class="compact-label">Code ↗</span></a>
     </nav>
   </header>
   <div class="model-links" role="group" aria-label="Choose a model"></div>
@@ -27,7 +29,7 @@
       </div>
       <div class="canvas-frame">
         <canvas class="drawing-canvas" width="512" height="512" aria-label="Drawing canvas"></canvas>
-        <div class="canvas-hint" hidden>Draw here</div>
+        <div class="canvas-hint">Draw here</div>
         <div class="model-loading">
           <div class="loading-content">
             <div class="loading-caption">
@@ -39,13 +41,15 @@
         </div>
       </div>
     </section>
-    <section class="prediction-panel" aria-label="Predictions">
-      <h2>Top 5</h2>
-      <div class="results" aria-live="polite">
-        <p class="empty-prediction">Loading model…</p>
-      </div>
-      <p class="status" role="status"></p>
-      <div class="class-section">
+    <div class="side-panel">
+      <section class="prediction-panel" aria-label="Predictions">
+        <h2>Top 5 predictions</h2>
+        <div class="results" aria-live="polite">
+          <p class="empty-prediction">Loading model…</p>
+        </div>
+        <p class="status" role="status"></p>
+      </section>
+      <section class="class-section" aria-label="Model categories">
         <div class="class-heading">
           <h3>What can I guess?</h3>
           <span class="class-count"></span>
@@ -55,10 +59,10 @@
           <div class="class-row"><div class="class-track class-track-reverse"></div></div>
           <div class="class-row"><div class="class-track"></div></div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </div>
 </main>
-<script type="module" src="script.js?v=10"></script>
+<script type="module" src="script.js?v=11"></script>
 </body>
 </html>

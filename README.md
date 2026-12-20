@@ -8,7 +8,7 @@ Draw a sketch and watch a neural network guess what it is in real time.
 
 The project uses 64 × 64 grayscale drawings from Google's [Quick, Draw! dataset](https://github.com/googlecreativelab/quickdraw-dataset). The default CNN recognizes 200 curated categories. The 200- and 345-category CNNs use four convolution and pooling blocks and a 256-unit dense layer. The 20-category CNN uses three blocks and a 128-unit dense layer. The original 11-category model uses dense layers.
 
-The browser demo runs inference on the device using TensorFlow.js and WebAssembly.
+The browser demo runs inference on the device using TensorFlow.js and WebAssembly. It downloads compact 16-bit browser weights and converts them back to float32 for inference.
 
 ## Train a model
 
@@ -40,7 +40,7 @@ python web_interface/export_model.py
 python -m http.server 8000 --directory web_interface
 ```
 
-Open [localhost:8000](http://localhost:8000). The model selector starts with the 200-category checkpoint and loads other models only when selected. The four model options are listed by category count.
+Open [localhost:8000](http://localhost:8000). The model selector starts with the 200-category checkpoint and loads other models only when selected. You can begin drawing while the selected model loads. The four model options are listed by category count.
 
 Open the category gallery to browse example drawings for all 345 categories. Generate the gallery images from the dataset with `python web_interface/generate_examples.py`. Each category uses the most confidently recognized drawing from a seeded sample of the full dataset.
 

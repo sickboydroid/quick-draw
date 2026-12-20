@@ -1,4 +1,4 @@
-import { loadModel } from './model.js?v=7';
+import { loadModel } from './model.js?v=8';
 
 const element = document.querySelector('.drawing-app');
 const loading = element.querySelector('.model-loading');
@@ -9,6 +9,9 @@ const emptyPrediction = element.querySelector('.empty-prediction');
 const defaultModelId = document.body.dataset.model;
 const modelLinks = element.querySelector('.model-links');
 const modelCatalog = new Map();
+const compactLayout = matchMedia('(max-width: 760px), (max-height: 500px) and (pointer: coarse)');
+const touchPointer = matchMedia('(pointer: coarse)');
+const shortPortrait = matchMedia('(max-width: 760px) and (max-height: 680px) and (orientation: portrait)');
 let selectedModelId = defaultModelId;
 let loadingModel = false;
 let model = null;
@@ -23,7 +26,14 @@ async function showModelOptions() {
     const button = document.createElement('button');
     button.type = 'button';
     button.dataset.model = entry.id;
-    button.textContent = entry.name;
+    const number = document.createElement('span');
+    number.className = 'model-number';
+    number.textContent = entry.count;
+    const label = document.createElement('span');
+    label.className = 'model-label';
+    label.textContent = entry.name.slice(String(entry.count).length).trim();
+    button.setAttribute('aria-label', entry.name);
+    button.append(number, ' ', label);
     button.addEventListener('click', () => switchModel(entry.id));
     modelLinks.append(button);
   }
@@ -43,6 +53,14 @@ const ctx = canvas.getContext('2d', {willReadFrequently: true});
 const brush = element.querySelector('.brush');
 const eraser = element.querySelector('.eraser');
 const size = element.querySelector('.size');
+let brushSizeAdjusted = false;
+
+function setDefaultBrushSize() {
+  if (!brushSizeAdjusted) size.value = compactLayout.matches || touchPointer.matches ? '1.5' : '2';
+}
+
+size.addEventListener('input', () => { brushSizeAdjusted = true; });
+setDefaultBrushSize();
 const clear = element.querySelector('.clear');
 const hint = element.querySelector('.canvas-hint');
 const classTracks = element.querySelectorAll('.class-track');
@@ -65,12 +83,14 @@ function showCategories() {
     const j = Math.floor(Math.random() * (i + 1));
     [vocabulary[i], vocabulary[j]] = [vocabulary[j], vocabulary[i]];
   }
+  const rowCount = shortPortrait.matches ? 1 : compactLayout.matches ? 2 : classTracks.length;
   for (const [index, track] of classTracks.entries()) {
+    track.parentElement.hidden = index >= rowCount;
     track.replaceChildren();
-    if (!classes.length) continue;
+    if (!classes.length || index >= rowCount) continue;
     const strip = document.createElement('div');
     strip.className = 'class-strip';
-    for (const word of vocabulary.filter((_, i) => i % classTracks.length === index)) {
+    for (const word of vocabulary.filter((_, i) => i % rowCount === index)) {
       const item = document.createElement('span');
       item.textContent = word;
       strip.append(item);
@@ -106,6 +126,12 @@ new ResizeObserver(([entry]) => {
     layoutCategoryRows();
   }
 }).observe(classWindow);
+compactLayout.addEventListener('change', () => {
+  setDefaultBrushSize();
+  showCategories();
+});
+touchPointer.addEventListener('change', setDefaultBrushSize);
+shortPortrait.addEventListener('change', showCategories);
 
 const rows = Array.from({length: 5}, () => {
   const row = document.createElement('div');
@@ -113,7 +139,13 @@ const rows = Array.from({length: 5}, () => {
   row.hidden = true;
   row.innerHTML = '<div class="result-caption"><span class="result-name"></span><span class="result-pct"></span></div><div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar"></div></div>';
   results.append(row);
-  return row;
+  return {
+    element: row,
+    name: row.querySelector('.result-name'),
+    percent: row.querySelector('.result-pct'),
+    track: row.querySelector('.track'),
+    bar: row.querySelector('.bar')
+  };
 });
 const reduced = document.createElement('canvas');
 reduced.width = reduced.height = side;
@@ -144,8 +176,7 @@ function releasePointer() {
   }
 }
 
-function point(event) {
-  const rect = canvas.getBoundingClientRect();
+function point(event, rect = canvas.getBoundingClientRect()) {
   return [
     (event.clientX - rect.left) * canvas.width / rect.width,
     (event.clientY - rect.top) * canvas.height / rect.height
@@ -174,7 +205,7 @@ function stroke(a, b) {
 }
 
 canvas.addEventListener('pointerdown', event => {
-  if (!model || pointer !== null || event.button !== 0) return;
+  if (pointer !== null || event.button !== 0) return;
   event.preventDefault();
   pointer = event.pointerId;
   canvas.setPointerCapture(pointer);
@@ -183,16 +214,20 @@ canvas.addEventListener('pointerdown', event => {
 });
 canvas.addEventListener('pointermove', event => {
   if (pointer !== event.pointerId) return;
-  const next = point(event);
-  stroke(last, next);
-  last = next;
+  const rect = canvas.getBoundingClientRect();
+  const coalesced = event.getCoalescedEvents?.() || [];
+  for (const sample of coalesced.length ? coalesced : [event]) {
+    const next = point(sample, rect);
+    stroke(last, next);
+    last = next;
+  }
 });
 for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) {
   canvas.addEventListener(name, event => {
     if (pointer !== event.pointerId) return;
     pointer = null;
     last = null;
-    schedule();
+    schedule(true);
   });
 }
 
@@ -228,23 +263,29 @@ function showScores(scores) {
     : [];
   rows.forEach((row, rank) => {
     const entry = ranked[rank];
-    row.hidden = !entry;
+    row.element.hidden = !entry;
     if (!entry) return;
     const name = classes[entry.index];
-    const percent = entry.score * 100;
-    row.querySelector('.result-name').textContent = name;
-    row.querySelector('.result-pct').textContent = percent.toFixed(1) + '%';
-    row.querySelector('.bar').style.width = percent + '%';
-    row.querySelector('.track').setAttribute('aria-label', name);
-    row.querySelector('.track').setAttribute('aria-valuenow', percent.toFixed(1));
-    row.classList.toggle('is-top', rank === 0);
+    const percent = (entry.score * 100).toFixed(1);
+    if (row.name.textContent !== name) {
+      row.name.textContent = name;
+      row.track.setAttribute('aria-label', name);
+    }
+    row.percent.textContent = percent + '%';
+    row.bar.style.transform = `scaleX(${entry.score})`;
+    row.track.setAttribute('aria-valuenow', percent);
+    row.element.classList.toggle('is-top', rank === 0);
   });
 }
 
 // Keep predictions live while drawing, with at most one request in flight.
-function schedule() {
-  if (!model || inFlight || predictionTimer !== null || sentRevision === revision) return;
-  const delay = Math.max(0, 160 - (performance.now() - lastRequest));
+function schedule(immediate = false) {
+  if (!model || inFlight || sentRevision === revision) return;
+  if (predictionTimer !== null) {
+    if (!immediate) return;
+    clearTimeout(predictionTimer);
+  }
+  const delay = immediate ? 0 : Math.max(0, 100 - (performance.now() - lastRequest));
   predictionTimer = setTimeout(predict, delay);
 }
 async function predict() {
@@ -276,7 +317,7 @@ async function predict() {
   } finally {
     if (model === currentModel) {
       inFlight = false;
-      schedule();
+      schedule(pointer === null);
     }
   }
 }
@@ -312,8 +353,6 @@ async function switchModel(modelId) {
   showScores(null);
   status.textContent = '';
 
-  for (const control of [brush, eraser, size, clear]) control.disabled = true;
-  hint.hidden = true;
   loading.hidden = false;
   loadingMessage.textContent = 'Loading model…';
   loadingProgress.removeAttribute('value');
@@ -337,9 +376,8 @@ async function switchModel(modelId) {
 
     loading.hidden = true;
     emptyPrediction.textContent = 'Predictions appear here.';
-    for (const control of [brush, eraser, size, clear]) control.disabled = false;
     revision++;
-    schedule();
+    schedule(true);
   } catch (error) {
     loadingMessage.textContent = 'Unable to load the model. Select a model to retry.';
     loadingProgress.hidden = true;
@@ -352,5 +390,6 @@ async function switchModel(modelId) {
   }
 }
 
+for (const control of [brush, eraser, size, clear]) control.disabled = false;
 showModelOptions().catch(console.error);
 switchModel(defaultModelId);

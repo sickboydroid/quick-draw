@@ -10,6 +10,13 @@ from tensorflow.keras.layers import Conv2D, Dense, Dropout, Flatten, MaxPooling2
 from tensorflow.keras.models import load_model
 
 
+def quantize_weights(values):
+    """Store each weight tensor as signed 16-bit values with its own scale."""
+    scale = float(np.max(np.abs(values))) / 32767 or 1.0
+    encoded = np.clip(np.rint(values / scale), -32767, 32767).astype("<i2")
+    return encoded.ravel(), scale
+
+
 def export_model(model_path, labels_path, output_dir):
     model = load_model(model_path, compile=False)
     labels = json.loads(Path(labels_path).read_text())
@@ -55,20 +62,24 @@ def export_model(model_path, labels_path, output_dir):
         activation = layer.activation.__name__
         if activation not in {"relu", "linear"}:
             raise ValueError(f"Unsupported activation: {activation}")
+        encoded_kernel, kernel_scale = quantize_weights(kernel)
+        encoded_bias, bias_scale = quantize_weights(bias)
         config.update({
             "activation": activation,
+            "kernelScale": kernel_scale,
+            "biasScale": bias_scale,
             "kernelShape": list(kernel.shape),
             "kernelOffset": offset,
             "biasOffset": offset + int(kernel.size),
             "biasSize": int(bias.size),
         })
         layers.append(config)
-        weights.extend([kernel.ravel(), bias.ravel()])
+        weights.extend([encoded_kernel, encoded_bias])
         offset += kernel.size + bias.size
 
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
-    np.concatenate(weights).astype("<f4").tofile(output_dir / "weights.bin")
+    np.concatenate(weights).astype("<i2").tofile(output_dir / "weights.i16.bin")
     metadata = {
         "sourceModel": Path(model_path).name,
         "side": side,
@@ -76,6 +87,7 @@ def export_model(model_path, labels_path, output_dir):
         "labels": labels,
         "layers": layers,
         "weightCount": offset,
+        "weightEncoding": "int16",
     }
     (output_dir / "model.json").write_text(json.dumps(metadata, indent=2) + "\n")
 
