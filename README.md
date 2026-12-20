@@ -4,7 +4,7 @@ A convolutional neural network that guesses what I'm drawing in real time.
 
 [**Try it in your browser**](https://sickboydroid.github.io/quick-draw/)
 
-![Drawing a triangle with live class predictions](assets/demo.gif)
+![Live predictions for a radio, birthday cake, donut, wine bottle and hourglass](assets/demo.gif)
 
 I built this while learning neural networks with TensorFlow. I started with a dense classifier and have since expanded it to a convolutional network that recognizes all **345 Quick, Draw! categories**. The canvas accepts mouse and touch input and updates the five most likely classes as the sketch takes shape.
 
