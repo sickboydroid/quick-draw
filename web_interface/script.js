@@ -1,4 +1,4 @@
-import { loadModel } from './model.js?v=4';
+import { loadModel } from './model.js?v=5';
 
 const element = document.querySelector('.drawing-app');
 const loading = element.querySelector('.model-loading');
