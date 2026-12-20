@@ -52,6 +52,8 @@ Open `guess_me_convo.ipynb` for CNN training and evaluation. The notebook stream
 
 For the reduced 200-category experiment, `categories_200.json` lists the retained and excluded categories. Open `guess_me_200.ipynb` to train the same CNN with groups of 100 categories, at most 15 epochs per stage, and best-checkpoint saving to `saved_models/best_200.keras`.
 
+Open `weights_visualize.ipynb` to inspect convolution kernels, weight distributions, and classifier weights in the saved CNN checkpoints.
+
 To export a newly trained CNN to the browser demo:
 
 ```bash
@@ -68,6 +70,7 @@ quick-draw/
 ├── category_accuracy.ipynb # Evaluate each category
 ├── categories_200.json    # Retained and excluded categories
 ├── guess_me_200.ipynb     # Train the 200-category CNN
+├── weights_visualize.ipynb # Visualize saved CNN weights
 ├── saved_models/          # Best Keras checkpoint and labels
 ├── download/              # Dataset downloader and category list
 ├── web_interface/         # Browser demo, weights and model exporter
