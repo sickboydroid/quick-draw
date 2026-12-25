@@ -151,6 +151,7 @@ reducedCtx.imageSmoothingQuality = 'high';
 let erase = false;
 let pointer = null;
 let last = null;
+let activeRect = null;
 let revision = 0, sentRevision = 0, generation = 0;
 let predictionTimer = null, inFlight = false, lastRequest = -Infinity;
 
@@ -166,6 +167,7 @@ function releasePointer() {
   const activePointer = pointer;
   pointer = null;
   last = null;
+  activeRect = null;
   if (activePointer !== null && canvas.hasPointerCapture(activePointer)) {
     canvas.releasePointerCapture(activePointer);
   }
@@ -204,12 +206,13 @@ canvas.addEventListener('pointerdown', event => {
   event.preventDefault();
   pointer = event.pointerId;
   canvas.setPointerCapture(pointer);
-  last = point(event);
+  activeRect = canvas.getBoundingClientRect();
+  last = point(event, activeRect);
   stroke(last, last);
 });
 canvas.addEventListener('pointermove', event => {
   if (pointer !== event.pointerId) return;
-  const rect = canvas.getBoundingClientRect();
+  const rect = activeRect || (activeRect = canvas.getBoundingClientRect());
   const coalesced = event.getCoalescedEvents?.() || [];
   for (const sample of coalesced.length ? coalesced : [event]) {
     const next = point(sample, rect);
@@ -222,6 +225,7 @@ for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) {
     if (pointer !== event.pointerId) return;
     pointer = null;
     last = null;
+    activeRect = null;
     schedule(true);
   });
 }
