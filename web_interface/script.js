@@ -54,10 +54,10 @@ const eraser = element.querySelector('.eraser');
 const BRUSH_SIZE = 3.5;
 const clear = element.querySelector('.clear');
 const hint = element.querySelector('.canvas-hint');
+const classSection = element.querySelector('.class-section');
 const classBrowse = element.querySelector('.class-browse');
 const classCount = element.querySelector('.class-count');
 const promptCurrent = element.querySelector('.prompt-current');
-const promptShuffle = element.querySelector('.prompt-shuffle');
 const promptFeedback = element.querySelector('.prompt-feedback');
 const promptSuggestions = element.querySelector('.prompt-suggestions');
 const categoryDialog = element.querySelector('.category-dialog');
@@ -68,8 +68,41 @@ const dialogList = element.querySelector('.dialog-list');
 const status = element.querySelector('.status');
 const results = element.querySelector('.results');
 
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const PROMPT_INTERVAL_MS = 4500;
 let currentPrompt = '';
 let lastRanked = [];
+let promptTimer = null;
+let promptSwapTimer = null;
+let promptHovered = false;
+let promptPinned = false;
+let promptMatched = false;
+
+function stopPromptRotation() {
+  clearInterval(promptTimer);
+  promptTimer = null;
+}
+
+function canAutoRotatePrompt() {
+  return (
+    classes.length > 1 &&
+    !reducedMotion.matches &&
+    !document.hidden &&
+    !categoryDialog.open &&
+    !promptHovered &&
+    !promptPinned &&
+    !lastRanked.length &&
+    pointer === null
+  );
+}
+
+function startPromptRotation() {
+  stopPromptRotation();
+  if (reducedMotion.matches || classes.length <= 1) return;
+  promptTimer = setInterval(() => {
+    if (canAutoRotatePrompt()) setPrompt(pickRandomPrompt(), { animate: true });
+  }, PROMPT_INTERVAL_MS);
+}
 
 function pickRandomPrompt(exclude = currentPrompt) {
   if (!classes.length) return '';
@@ -81,13 +114,23 @@ function pickRandomPrompt(exclude = currentPrompt) {
   return pick;
 }
 
-function setPrompt(name) {
-  currentPrompt = name || '';
-  promptCurrent.textContent = currentPrompt || '—';
-  promptCurrent.setAttribute('aria-label', currentPrompt ? `Drawing idea: ${currentPrompt}. Tap to shuffle.` : 'Drawing idea');
-  renderPromptSuggestions();
-  updatePromptFeedback(lastRanked);
-  if (categoryDialog.open) renderDialogList(dialogSearch.value);
+function setPrompt(name, { animate = false, pin = false } = {}) {
+  clearTimeout(promptSwapTimer);
+  promptPinned = pin;
+  const apply = () => {
+    currentPrompt = name || '';
+    promptCurrent.textContent = currentPrompt || '—';
+    promptCurrent.classList.remove('is-swapping');
+    renderPromptSuggestions();
+    updatePromptFeedback(lastRanked);
+    if (categoryDialog.open) renderDialogList(dialogSearch.value);
+  };
+  if (animate && !reducedMotion.matches && currentPrompt) {
+    promptCurrent.classList.add('is-swapping');
+    promptSwapTimer = setTimeout(apply, 200);
+  } else {
+    apply();
+  }
 }
 
 function renderPromptSuggestions() {
@@ -106,7 +149,7 @@ function renderPromptSuggestions() {
     chip.type = 'button';
     chip.className = 'prompt-chip';
     chip.textContent = word;
-    chip.addEventListener('click', () => setPrompt(word));
+    chip.addEventListener('click', () => setPrompt(word, { animate: true, pin: true }));
     promptSuggestions.append(chip);
   }
 }
@@ -116,24 +159,30 @@ function updatePromptFeedback(ranked = []) {
   promptCurrent.classList.remove('is-close', 'is-hit');
   promptFeedback.classList.remove('is-close', 'is-hit');
   if (!currentPrompt) {
+    promptMatched = false;
     promptFeedback.textContent = '';
     return;
   }
   if (!ranked.length) {
-    promptFeedback.textContent = 'Tap to shuffle, or browse all categories.';
+    promptFeedback.textContent = promptPinned
+      ? 'Selected prompt — clear after matching to get a new one.'
+      : 'Cycles automatically until you start drawing.';
     return;
   }
   const top5 = ranked.slice(0, 5);
   const rank = top5.findIndex(entry => classes[entry.index] === currentPrompt);
   if (rank === 0) {
+    promptMatched = true;
     promptCurrent.classList.add('is-hit');
     promptFeedback.classList.add('is-hit');
     promptFeedback.textContent = `✓ Nailed it! Top guess (${(top5[0].score * 100).toFixed(0)}%)`;
   } else if (rank > 0) {
+    promptMatched = false;
     promptCurrent.classList.add('is-close');
     promptFeedback.classList.add('is-close');
     promptFeedback.textContent = `Almost — #${rank + 1} in top 5 (${(top5[rank].score * 100).toFixed(0)}%)`;
   } else {
+    promptMatched = false;
     promptFeedback.textContent = 'Keep sketching — not in the top 5 yet.';
   }
 }
@@ -157,7 +206,7 @@ function renderDialogList(filterText = '') {
     button.setAttribute('role', 'listitem');
     button.textContent = name;
     button.addEventListener('click', () => {
-      setPrompt(name);
+      setPrompt(name, { pin: true });
       categoryDialog.close();
     });
     dialogList.append(button);
@@ -171,13 +220,12 @@ function setCategories(labels) {
   classCount.textContent = hasClasses ? `All ${classes.length}` : '';
   dialogTitle.textContent = hasClasses ? `${classes.length} categories` : 'What I can guess';
   classBrowse.disabled = !hasClasses;
-  promptCurrent.disabled = !hasClasses;
-  promptShuffle.disabled = classes.length <= 1;
   setPrompt(hasClasses ? (classes.includes(currentPrompt) ? currentPrompt : pickRandomPrompt('')) : '');
+  startPromptRotation();
 }
 
-promptCurrent.addEventListener('click', () => setPrompt(pickRandomPrompt()));
-promptShuffle.addEventListener('click', () => setPrompt(pickRandomPrompt()));
+classSection.addEventListener('pointerenter', () => { promptHovered = true; });
+classSection.addEventListener('pointerleave', () => { promptHovered = false; });
 classBrowse.addEventListener('click', () => {
   dialogSearch.value = '';
   renderDialogList('');
@@ -189,6 +237,7 @@ dialogSearch.addEventListener('input', () => renderDialogList(dialogSearch.value
 categoryDialog.addEventListener('click', event => {
   if (event.target === categoryDialog) categoryDialog.close();
 });
+reducedMotion.addEventListener('change', startPromptRotation);
 
 const rows = Array.from({length: 5}, () => {
   const row = document.createElement('div');
@@ -395,6 +444,10 @@ clear.addEventListener('click', () => {
   showScores(null);
   status.textContent = '';
   selectTool(false);
+  if (promptMatched) {
+    promptMatched = false;
+    setPrompt(pickRandomPrompt(), { animate: true, pin: false });
+  }
 });
 
 async function switchModel(modelId) {
