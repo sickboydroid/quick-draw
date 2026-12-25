@@ -226,30 +226,54 @@ function updatePromptFeedback(ranked = []) {
   }
 }
 
-function renderDialogList(filterText = '') {
-  const query = filterText.trim().toLowerCase();
-  const sorted = [...classes].sort((a, b) => a.localeCompare(b));
-  const matches = query ? sorted.filter(name => name.toLowerCase().includes(query)) : sorted;
+const dialogEmpty = document.createElement('p');
+dialogEmpty.className = 'dialog-empty';
+let dialogCards = [];
+
+function buildDialogCards() {
+  dialogCards = [];
   dialogList.replaceChildren();
-  if (!matches.length) {
-    const empty = document.createElement('p');
-    empty.className = 'dialog-empty';
-    empty.textContent = `No categories match "${filterText.trim()}".`;
-    dialogList.append(empty);
-    return;
-  }
-  for (const name of matches) {
+  const sorted = [...classes].sort((a, b) => a.localeCompare(b));
+  const fragment = document.createDocumentFragment();
+  for (const name of sorted) {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'dialog-item' + (name === currentPrompt ? ' is-active' : '');
+    button.className = 'dialog-item';
     button.setAttribute('role', 'listitem');
-    button.textContent = name;
+
+    const img = document.createElement('img');
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.width = img.height = 64;
+    img.alt = '';
+    img.src = `examples/${encodeURIComponent(name)}.png`;
+
+    const label = document.createElement('span');
+    label.textContent = name;
+
+    button.append(img, label);
     button.addEventListener('click', () => {
-      setPrompt(name, { pin: true });
+      setPrompt(name, { animate: true, pin: true });
       categoryDialog.close();
     });
-    dialogList.append(button);
+    fragment.append(button);
+    dialogCards.push({ button, name, lower: name.toLowerCase() });
   }
+  dialogList.append(fragment, dialogEmpty);
+  dialogEmpty.hidden = true;
+}
+
+function renderDialogList(filterText = '') {
+  const query = filterText.trim().toLowerCase();
+  let visible = 0;
+  for (const item of dialogCards) {
+    const matches = !query || item.lower.includes(query);
+    item.button.hidden = !matches;
+    item.button.classList.toggle('is-active', item.name === currentPrompt);
+    if (matches) visible++;
+  }
+  dialogEmpty.hidden = visible > 0;
+  if (!visible) dialogEmpty.textContent = `No categories match "${filterText.trim()}".`;
 }
 
 function setCategories(labels) {
@@ -259,6 +283,7 @@ function setCategories(labels) {
   classCount.textContent = hasClasses ? `${classes.length} categories` : '';
   dialogTitle.textContent = hasClasses ? `${classes.length} categories` : 'What I can guess';
   classBrowse.disabled = !hasClasses;
+  buildDialogCards();
   setPrompt(hasClasses ? (classes.includes(currentPrompt) ? currentPrompt : pickRandomPrompt('')) : '');
   startPromptRotation();
 }

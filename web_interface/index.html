@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#151514">
   <meta name="description" content="Draw a sketch and see a neural network classify it in your browser.">
   <title>Guess my drawing</title>
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=19">
   <link rel="modulepreload" href="model.js?v=8">
 </head>
 <body data-model="200">
@@ -21,12 +21,9 @@
         </button>
         <div class="model-menu" role="menu" aria-label="Choose a model" hidden></div>
       </div>
-      <button type="button" class="icon-btn class-browse" aria-label="All categories" title="All categories" disabled>
+      <button type="button" class="icon-btn class-browse" aria-label="Search categories" title="Search categories" disabled>
         <svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </button>
-      <a class="icon-btn gallery-link" href="categories/" aria-label="Browse gallery" title="Browse gallery">
-        <svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-      </a>
       <a class="icon-btn source-link" href="https://github.com/sickboydroid/quick-draw" target="_blank" rel="noopener" aria-label="Source code on GitHub" title="Source code on GitHub">
         <svg class="inline-icon github-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
       </a>
@@ -90,7 +87,7 @@
     <div class="dialog-header">
       <div>
         <h2 id="category-dialog-title">What I can guess</h2>
-        <p class="dialog-subtitle">Tap any category to set it as your prompt</p>
+        <p class="dialog-subtitle">Tap any drawing to set it as your prompt</p>
       </div>
       <button type="button" class="dialog-close" aria-label="Close categories">
         <svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
@@ -98,11 +95,8 @@
     </div>
     <input class="dialog-search" type="search" aria-label="Search categories" placeholder="Search categories…">
     <div class="dialog-list" role="list"></div>
-    <div class="dialog-footer">
-      <a class="gallery-link" href="categories/">Open visual gallery →</a>
-    </div>
   </dialog>
 </main>
-<script type="module" src="script.js?v=18"></script>
+<script type="module" src="script.js?v=19"></script>
 </body>
 </html>
