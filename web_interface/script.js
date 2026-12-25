@@ -9,7 +9,6 @@ const emptyPrediction = element.querySelector('.empty-prediction');
 const defaultModelId = document.body.dataset.model;
 const modelLinks = element.querySelector('.model-links');
 const modelCatalog = new Map();
-const compactLayout = matchMedia('(max-width: 760px), (max-height: 500px) and (pointer: coarse)');
 const touchPointer = matchMedia('(pointer: coarse)');
 let selectedModelId = defaultModelId;
 let loadingModel = false;
@@ -51,82 +50,145 @@ const canvas = element.querySelector('.drawing-canvas');
 const ctx = canvas.getContext('2d', {willReadFrequently: true});
 const brush = element.querySelector('.brush');
 const eraser = element.querySelector('.eraser');
-const size = element.querySelector('.size');
-let brushSizeAdjusted = false;
-
-function setDefaultBrushSize() {
-  if (!brushSizeAdjusted) size.value = compactLayout.matches || touchPointer.matches ? '1.5' : '2';
-}
-
-size.addEventListener('input', () => { brushSizeAdjusted = true; });
-setDefaultBrushSize();
+// Matches download/download_data.py stroke thickness so sketches stay in-distribution.
+const BRUSH_SIZE = 3.5;
 const clear = element.querySelector('.clear');
 const hint = element.querySelector('.canvas-hint');
-const classTracks = element.querySelectorAll('.class-track');
-const classWindow = element.querySelector('.class-window');
+const classBrowse = element.querySelector('.class-browse');
 const classCount = element.querySelector('.class-count');
+const promptCurrent = element.querySelector('.prompt-current');
+const promptShuffle = element.querySelector('.prompt-shuffle');
+const promptFeedback = element.querySelector('.prompt-feedback');
+const promptSuggestions = element.querySelector('.prompt-suggestions');
+const categoryDialog = element.querySelector('.category-dialog');
+const dialogTitle = element.querySelector('#category-dialog-title');
+const dialogClose = element.querySelector('.dialog-close');
+const dialogSearch = element.querySelector('.dialog-search');
+const dialogList = element.querySelector('.dialog-list');
 const status = element.querySelector('.status');
 const results = element.querySelector('.results');
+
+let currentPrompt = '';
+let lastRanked = [];
+
+function pickRandomPrompt(exclude = currentPrompt) {
+  if (!classes.length) return '';
+  if (classes.length === 1) return classes[0];
+  let pick = exclude;
+  while (pick === exclude) {
+    pick = classes[Math.floor(Math.random() * classes.length)];
+  }
+  return pick;
+}
+
+function setPrompt(name) {
+  currentPrompt = name || '';
+  promptCurrent.textContent = currentPrompt || '—';
+  promptCurrent.setAttribute('aria-label', currentPrompt ? `Drawing idea: ${currentPrompt}. Tap to shuffle.` : 'Drawing idea');
+  renderPromptSuggestions();
+  updatePromptFeedback(lastRanked);
+  if (categoryDialog.open) renderDialogList(dialogSearch.value);
+}
+
+function renderPromptSuggestions() {
+  promptSuggestions.replaceChildren();
+  if (classes.length <= 1) return;
+  const pool = classes.filter(name => name !== currentPrompt);
+  const picks = [];
+  const target = Math.min(4, pool.length);
+  while (picks.length < target) {
+    const idx = Math.floor(Math.random() * pool.length);
+    const word = pool.splice(idx, 1)[0];
+    picks.push(word);
+  }
+  for (const word of picks) {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'prompt-chip';
+    chip.textContent = word;
+    chip.addEventListener('click', () => setPrompt(word));
+    promptSuggestions.append(chip);
+  }
+}
+
+function updatePromptFeedback(ranked = []) {
+  lastRanked = ranked;
+  promptCurrent.classList.remove('is-close', 'is-hit');
+  promptFeedback.classList.remove('is-close', 'is-hit');
+  if (!currentPrompt) {
+    promptFeedback.textContent = '';
+    return;
+  }
+  if (!ranked.length) {
+    promptFeedback.textContent = 'Tap to shuffle, or browse all categories.';
+    return;
+  }
+  const top5 = ranked.slice(0, 5);
+  const rank = top5.findIndex(entry => classes[entry.index] === currentPrompt);
+  if (rank === 0) {
+    promptCurrent.classList.add('is-hit');
+    promptFeedback.classList.add('is-hit');
+    promptFeedback.textContent = `✓ Nailed it! Top guess (${(top5[0].score * 100).toFixed(0)}%)`;
+  } else if (rank > 0) {
+    promptCurrent.classList.add('is-close');
+    promptFeedback.classList.add('is-close');
+    promptFeedback.textContent = `Almost — #${rank + 1} in top 5 (${(top5[rank].score * 100).toFixed(0)}%)`;
+  } else {
+    promptFeedback.textContent = 'Keep sketching — not in the top 5 yet.';
+  }
+}
+
+function renderDialogList(filterText = '') {
+  const query = filterText.trim().toLowerCase();
+  const sorted = [...classes].sort((a, b) => a.localeCompare(b));
+  const matches = query ? sorted.filter(name => name.toLowerCase().includes(query)) : sorted;
+  dialogList.replaceChildren();
+  if (!matches.length) {
+    const empty = document.createElement('p');
+    empty.className = 'dialog-empty';
+    empty.textContent = `No categories match "${filterText.trim()}".`;
+    dialogList.append(empty);
+    return;
+  }
+  for (const name of matches) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'dialog-item' + (name === currentPrompt ? ' is-active' : '');
+    button.setAttribute('role', 'listitem');
+    button.textContent = name;
+    button.addEventListener('click', () => {
+      setPrompt(name);
+      categoryDialog.close();
+    });
+    dialogList.append(button);
+  }
+}
+
 function setCategories(labels) {
   if (labels.length === classes.length && labels.every((label, i) => label === classes[i])) return;
   classes = labels;
-  showCategories();
+  const hasClasses = classes.length > 0;
+  classCount.textContent = hasClasses ? `All ${classes.length}` : '';
+  dialogTitle.textContent = hasClasses ? `${classes.length} categories` : 'What I can guess';
+  classBrowse.disabled = !hasClasses;
+  promptCurrent.disabled = !hasClasses;
+  promptShuffle.disabled = classes.length <= 1;
+  setPrompt(hasClasses ? (classes.includes(currentPrompt) ? currentPrompt : pickRandomPrompt('')) : '');
 }
 
-function showCategories() {
-  classCount.textContent = classes.length ? `${classes.length} categories` : '';
-
-  // Shuffle once and give each row a different part of the vocabulary.
-  const vocabulary = [...classes];
-  for (let i = vocabulary.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [vocabulary[i], vocabulary[j]] = [vocabulary[j], vocabulary[i]];
-  }
-  const rowCount = classTracks.length;
-  for (const [index, track] of classTracks.entries()) {
-    track.parentElement.hidden = index >= rowCount;
-    track.replaceChildren();
-    if (!classes.length || index >= rowCount) continue;
-    const strip = document.createElement('div');
-    strip.className = 'class-strip';
-    for (const word of vocabulary.filter((_, i) => i % rowCount === index)) {
-      const item = document.createElement('span');
-      item.textContent = word;
-      strip.append(item);
-    }
-    track.append(strip);
-  }
-  layoutCategoryRows();
-}
-
-function layoutCategoryRows() {
-  for (const track of classTracks) {
-    const row = track.parentElement;
-    track.style.animationName = 'none';
-    row.classList.remove('is-scrolling');
-    const strip = track.firstElementChild;
-    if (!strip) continue;
-    track.replaceChildren(strip);
-
-    if (strip.getBoundingClientRect().width > row.clientWidth) {
-      row.classList.add('is-scrolling');
-      track.append(strip.cloneNode(true));
-      track.style.animationDuration = `${strip.getBoundingClientRect().width / 22}s`;
-      track.style.animationName = '';
-    }
-  }
-}
-
-let categoryWidth = 0;
-new ResizeObserver(([entry]) => {
-  const width = entry.contentRect.width;
-  if (width !== categoryWidth) {
-    categoryWidth = width;
-    layoutCategoryRows();
-  }
-}).observe(classWindow);
-compactLayout.addEventListener('change', setDefaultBrushSize);
-touchPointer.addEventListener('change', setDefaultBrushSize);
+promptCurrent.addEventListener('click', () => setPrompt(pickRandomPrompt()));
+promptShuffle.addEventListener('click', () => setPrompt(pickRandomPrompt()));
+classBrowse.addEventListener('click', () => {
+  dialogSearch.value = '';
+  renderDialogList('');
+  categoryDialog.showModal();
+  if (!touchPointer.matches) dialogSearch.focus();
+});
+dialogClose.addEventListener('click', () => categoryDialog.close());
+dialogSearch.addEventListener('input', () => renderDialogList(dialogSearch.value));
+categoryDialog.addEventListener('click', event => {
+  if (event.target === categoryDialog) categoryDialog.close();
+});
 
 const rows = Array.from({length: 5}, () => {
   const row = document.createElement('div');
@@ -182,7 +244,7 @@ function point(event, rect = canvas.getBoundingClientRect()) {
 
 function stroke(a, b) {
   ctx.globalCompositeOperation = erase ? 'destination-out' : 'source-over';
-  ctx.lineWidth = Number(size.value) * canvas.width / side * (erase ? 2 : 1);
+  ctx.lineWidth = BRUSH_SIZE * canvas.width / side * (erase ? 2 : 1);
   ctx.strokeStyle = '#ffffff';
   ctx.fillStyle = '#ffffff';
   ctx.lineCap = 'round';
@@ -247,7 +309,7 @@ function modelPixels() {
   }
   if (right < left) return null;
   const w = right - left + 1, h = bottom - top + 1;
-  const scale = side * 0.89 / Math.max(w, h);
+  const scale = side * 0.84 / Math.max(w, h);
   const destW = w * scale, destH = h * scale;
   reducedCtx.clearRect(0, 0, side, side);
   reducedCtx.drawImage(canvas, left, top, w, h, (side - destW) / 2, (side - destH) / 2, destW, destH);
@@ -275,6 +337,7 @@ function showScores(scores) {
     row.track.setAttribute('aria-valuenow', percent);
     row.element.classList.toggle('is-top', rank === 0);
   });
+  updatePromptFeedback(ranked);
 }
 
 // Keep predictions live while drawing, with at most one request in flight.
@@ -352,7 +415,7 @@ async function switchModel(modelId) {
   showScores(null);
   status.textContent = '';
 
-  for (const control of [brush, eraser, size, clear]) control.disabled = true;
+  for (const control of [brush, eraser, clear]) control.disabled = true;
   hint.hidden = true;
   loading.hidden = false;
   loadingMessage.textContent = 'Loading model…';
@@ -376,7 +439,7 @@ async function switchModel(modelId) {
     reducedCtx.imageSmoothingQuality = 'high';
 
     loading.hidden = true;
-    for (const control of [brush, eraser, size, clear]) control.disabled = false;
+    for (const control of [brush, eraser, clear]) control.disabled = false;
     emptyPrediction.textContent = 'Predictions appear here.';
     revision++;
     schedule(true);
