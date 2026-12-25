@@ -7,7 +7,10 @@ const loadingProgress = element.querySelector('.loading-progress');
 const loadingPercent = element.querySelector('.loading-percent');
 const emptyPrediction = element.querySelector('.empty-prediction');
 const defaultModelId = document.body.dataset.model;
-const modelLinks = element.querySelector('.model-links');
+const modelPicker = element.querySelector('.model-picker');
+const modelToggle = element.querySelector('.model-toggle');
+const modelCurrent = element.querySelector('.model-current');
+const modelMenu = element.querySelector('.model-menu');
 const modelCatalog = new Map();
 const touchPointer = matchMedia('(pointer: coarse)');
 let selectedModelId = defaultModelId;
@@ -16,6 +19,26 @@ let model = null;
 let classes = [];
 let side = 64;
 
+function closeModelMenu() {
+  modelMenu.hidden = true;
+  modelToggle.setAttribute('aria-expanded', 'false');
+}
+
+modelToggle.addEventListener('click', event => {
+  event.stopPropagation();
+  const nextOpen = modelMenu.hidden;
+  modelMenu.hidden = !nextOpen;
+  modelToggle.setAttribute('aria-expanded', String(nextOpen));
+});
+
+document.addEventListener('click', event => {
+  if (!modelMenu.hidden && !modelPicker.contains(event.target)) closeModelMenu();
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !modelMenu.hidden) closeModelMenu();
+});
+
 async function showModelOptions() {
   const response = await fetch('models.json', {cache: 'no-cache'});
   if (!response.ok) throw new Error('Unable to fetch the model list');
@@ -23,26 +46,35 @@ async function showModelOptions() {
     modelCatalog.set(entry.id, entry);
     const button = document.createElement('button');
     button.type = 'button';
+    button.role = 'menuitemradio';
     button.dataset.model = entry.id;
+    const label = document.createElement('span');
+    label.className = 'model-label';
     const number = document.createElement('span');
     number.className = 'model-number';
     number.textContent = entry.count;
-    const label = document.createElement('span');
-    label.className = 'model-label';
-    label.textContent = entry.name.slice(String(entry.count).length).trim();
+    label.textContent = entry.name.slice(String(entry.count).length).trim() || 'categories';
+    const text = document.createElement('span');
+    text.append(number, ' ', label);
     button.setAttribute('aria-label', entry.name);
-    button.append(number, ' ', label);
-    button.addEventListener('click', () => switchModel(entry.id));
-    modelLinks.append(button);
+    button.append(text);
+    button.addEventListener('click', () => {
+      closeModelMenu();
+      switchModel(entry.id);
+    });
+    modelMenu.append(button);
   }
   updateModelOptions();
   if (!model) setCategories(modelCatalog.get(selectedModelId)?.labels || []);
 }
 
 function updateModelOptions() {
-  for (const button of modelLinks.querySelectorAll('button')) {
+  const active = modelCatalog.get(selectedModelId);
+  modelCurrent.textContent = active ? active.count : selectedModelId;
+  modelToggle.setAttribute('aria-label', active ? `Switch model (${active.name})` : 'Switch model');
+  for (const button of modelMenu.querySelectorAll('button')) {
     button.disabled = loadingModel;
-    button.setAttribute('aria-pressed', String(button.dataset.model === selectedModelId));
+    button.setAttribute('aria-checked', String(button.dataset.model === selectedModelId));
   }
 }
 
@@ -58,6 +90,7 @@ const classSection = element.querySelector('.class-section');
 const classBrowse = element.querySelector('.class-browse');
 const classCount = element.querySelector('.class-count');
 const promptCurrent = element.querySelector('.prompt-current');
+const promptExtras = element.querySelector('.prompt-extras');
 const promptFeedback = element.querySelector('.prompt-feedback');
 const promptSuggestions = element.querySelector('.prompt-suggestions');
 const categoryDialog = element.querySelector('.category-dialog');
@@ -121,12 +154,14 @@ function setPrompt(name, { animate = false, pin = false } = {}) {
     currentPrompt = name || '';
     promptCurrent.textContent = currentPrompt || '—';
     promptCurrent.classList.remove('is-swapping');
+    promptExtras.classList.remove('is-swapping');
     renderPromptSuggestions();
     updatePromptFeedback(lastRanked);
     if (categoryDialog.open) renderDialogList(dialogSearch.value);
   };
   if (animate && !reducedMotion.matches && currentPrompt) {
     promptCurrent.classList.add('is-swapping');
+    promptExtras.classList.add('is-swapping');
     promptSwapTimer = setTimeout(apply, 200);
   } else {
     apply();
@@ -135,7 +170,10 @@ function setPrompt(name, { animate = false, pin = false } = {}) {
 
 function renderPromptSuggestions() {
   promptSuggestions.replaceChildren();
-  if (classes.length <= 1) return;
+  if (classes.length <= 1) {
+    promptExtras.textContent = '';
+    return;
+  }
   const pool = classes.filter(name => name !== currentPrompt);
   const picks = [];
   const target = Math.min(4, pool.length);
@@ -144,6 +182,7 @@ function renderPromptSuggestions() {
     const word = pool.splice(idx, 1)[0];
     picks.push(word);
   }
+  promptExtras.textContent = picks.slice(0, 2).map(word => `· ${word}`).join(' ');
   for (const word of picks) {
     const chip = document.createElement('button');
     chip.type = 'button';
@@ -217,7 +256,7 @@ function setCategories(labels) {
   if (labels.length === classes.length && labels.every((label, i) => label === classes[i])) return;
   classes = labels;
   const hasClasses = classes.length > 0;
-  classCount.textContent = hasClasses ? `All ${classes.length}` : '';
+  classCount.textContent = hasClasses ? `${classes.length} categories` : '';
   dialogTitle.textContent = hasClasses ? `${classes.length} categories` : 'What I can guess';
   classBrowse.disabled = !hasClasses;
   setPrompt(hasClasses ? (classes.includes(currentPrompt) ? currentPrompt : pickRandomPrompt('')) : '');
