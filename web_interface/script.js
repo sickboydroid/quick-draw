@@ -88,11 +88,9 @@ const clear = element.querySelector('.clear');
 const hint = element.querySelector('.canvas-hint');
 const classSection = element.querySelector('.class-section');
 const classBrowse = element.querySelector('.class-browse');
-const classCount = element.querySelector('.class-count');
 const promptCurrent = element.querySelector('.prompt-current');
 const promptExtras = element.querySelector('.prompt-extras');
 const promptFeedback = element.querySelector('.prompt-feedback');
-const promptSuggestions = element.querySelector('.prompt-suggestions');
 const categoryDialog = element.querySelector('.category-dialog');
 const dialogTitle = element.querySelector('#category-dialog-title');
 const dialogClose = element.querySelector('.dialog-close');
@@ -169,43 +167,27 @@ function setPrompt(name, { animate = false, pin = false } = {}) {
 }
 
 function renderPromptSuggestions() {
-  promptSuggestions.replaceChildren();
   if (classes.length <= 1) {
     promptExtras.textContent = '';
     return;
   }
   const pool = classes.filter(name => name !== currentPrompt);
   const picks = [];
-  const target = Math.min(4, pool.length);
+  const target = Math.min(3, pool.length);
   while (picks.length < target) {
     const idx = Math.floor(Math.random() * pool.length);
-    const word = pool.splice(idx, 1)[0];
-    picks.push(word);
+    picks.push(pool.splice(idx, 1)[0]);
   }
-  promptExtras.textContent = picks.slice(0, 2).map(word => `· ${word}`).join(' ');
-  for (const word of picks) {
-    const chip = document.createElement('button');
-    chip.type = 'button';
-    chip.className = 'prompt-chip';
-    chip.textContent = word;
-    chip.addEventListener('click', () => setPrompt(word, { animate: true, pin: true }));
-    promptSuggestions.append(chip);
-  }
+  promptExtras.textContent = picks.map(word => `· ${word}`).join(' ');
 }
 
 function updatePromptFeedback(ranked = []) {
   lastRanked = ranked;
   promptCurrent.classList.remove('is-close', 'is-hit');
   promptFeedback.classList.remove('is-close', 'is-hit');
-  if (!currentPrompt) {
-    promptMatched = false;
+  if (!currentPrompt || !ranked.length) {
+    if (!currentPrompt) promptMatched = false;
     promptFeedback.textContent = '';
-    return;
-  }
-  if (!ranked.length) {
-    promptFeedback.textContent = promptPinned
-      ? 'Selected prompt — clear after matching to get a new one.'
-      : 'Cycles automatically until you start drawing.';
     return;
   }
   const top5 = ranked.slice(0, 5);
@@ -214,15 +196,15 @@ function updatePromptFeedback(ranked = []) {
     promptMatched = true;
     promptCurrent.classList.add('is-hit');
     promptFeedback.classList.add('is-hit');
-    promptFeedback.textContent = `✓ Nailed it! Top guess (${(top5[0].score * 100).toFixed(0)}%)`;
+    promptFeedback.textContent = `✓ Nailed it! ${(top5[0].score * 100).toFixed(0)}%`;
   } else if (rank > 0) {
     promptMatched = false;
     promptCurrent.classList.add('is-close');
     promptFeedback.classList.add('is-close');
-    promptFeedback.textContent = `Almost — #${rank + 1} in top 5 (${(top5[rank].score * 100).toFixed(0)}%)`;
+    promptFeedback.textContent = `#${rank + 1} in top 5`;
   } else {
     promptMatched = false;
-    promptFeedback.textContent = 'Keep sketching — not in the top 5 yet.';
+    promptFeedback.textContent = '';
   }
 }
 
@@ -280,7 +262,6 @@ function setCategories(labels) {
   if (labels.length === classes.length && labels.every((label, i) => label === classes[i])) return;
   classes = labels;
   const hasClasses = classes.length > 0;
-  classCount.textContent = hasClasses ? `${classes.length} categories` : '';
   dialogTitle.textContent = hasClasses ? `${classes.length} categories` : 'What I can guess';
   classBrowse.disabled = !hasClasses;
   buildDialogCards();
